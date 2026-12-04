@@ -1,108 +1,128 @@
 import {
+  ArrowUpRight,
   Calendar,
   CloudSun,
-  MapPin,
   Compass,
-  ArrowUpRight,
-  Database,
-  Sparkles,
+  LayoutGrid,
+  MapPin,
   ShieldCheck,
 } from "lucide-react";
-import { BRIQUES, BriqueItem } from "@/data/briques";
+import { BRIQUES, type BriqueItem } from "@/data/briques";
 
-function BriqueIcon({ name }: { name: BriqueItem["iconName"] }) {
+const ACCENT_STYLES: Record<
+  BriqueItem["accentColor"],
+  {
+    card: string;
+    iconBox: string;
+    iconText: string;
+    cta: string;
+    tile: string;
+  }
+> = {
+  sea: {
+    card: "bg-gradient-to-br from-[#275E78] to-[#1E4A5F] border-[#31C6FF]/40 hover:border-[#31C6FF]",
+    iconBox: "bg-[#091524]/45 border-white/15",
+    iconText: "text-[#9BE3FF]",
+    cta: "text-[#31C6FF] hover:text-white",
+    tile: "bg-[#091524]/50 hover:bg-[#091524]/75 border-white/15 text-slate-100",
+  },
+  lagoon: {
+    card: "bg-gradient-to-br from-[#1B7785] to-[#15606B] border-teal-300/35 hover:border-teal-200",
+    iconBox: "bg-[#091F24]/45 border-white/15",
+    iconText: "text-teal-200",
+    cta: "text-teal-200 hover:text-white",
+    tile: "bg-[#091F24]/50 hover:bg-[#091F24]/75 border-white/15 text-teal-50",
+  },
+  marsh: {
+    card: "bg-gradient-to-br from-[#1C987D] to-[#167D67] border-emerald-200/35 hover:border-emerald-200",
+    iconBox: "bg-[#092B23]/55 border-white/15",
+    iconText: "text-emerald-200",
+    cta: "text-emerald-100 hover:text-white",
+    tile: "bg-[#092B23]/55 hover:bg-[#092B23]/75 border-white/15 text-emerald-50",
+  },
+  amber: {
+    card: "bg-gradient-to-br from-[#6770A6] to-[#555C8A] border-indigo-200/35 hover:border-[#C8A04A]",
+    iconBox: "bg-[#191E3B]/55 border-white/15",
+    iconText: "text-[#F3DFAD]",
+    cta: "text-[#F3DFAD] hover:text-white",
+    tile: "bg-[#191E3B]/55 hover:bg-[#191E3B]/75 border-white/15 text-indigo-50",
+  },
+};
+
+function BriqueIcon({
+  name,
+  className,
+}: {
+  name: BriqueItem["iconName"];
+  className?: string;
+}) {
   switch (name) {
     case "calendar":
-      return <Calendar className="w-6 h-6" />;
+      return <Calendar className={className} />;
     case "cloud":
-      return <CloudSun className="w-6 h-6" />;
+      return <CloudSun className={className} />;
     case "map":
-      return <MapPin className="w-6 h-6" />;
+      return <MapPin className={className} />;
     case "compass":
-      return <Compass className="w-6 h-6" />;
+      return <Compass className={className} />;
   }
 }
 
-function getAccentClasses(color: BriqueItem["accentColor"], active: boolean) {
-  if (!active) {
-    return "bg-slate-100 text-slate-500 border-slate-200";
-  }
-  switch (color) {
-    case "sea":
-      return "bg-sky-50 text-somme-sea border-sky-200";
-    case "marsh":
-      return "bg-emerald-50 text-somme-marsh border-emerald-200";
-    case "lagoon":
-      return "bg-cyan-50 text-somme-lagoon border-cyan-200";
-    case "amber":
-      return "bg-amber-50 text-amber-700 border-amber-200";
-  }
-}
-
-export default function HomePage() {
+export default function PortailHomePage() {
   return (
-    <div className="bg-gradient-to-b from-sky-100/50 via-[#FBF7EE] to-[#F6F3EC]">
-      <section className="max-w-6xl mx-auto px-4 pt-10 pb-8 sm:pt-14 sm:pb-10">
-        <div className="max-w-3xl">
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white border border-somme-pebble text-xs font-semibold text-somme-sea shadow-2xs mb-4">
-            <MapPin className="w-3.5 h-3.5 text-amber-600" />
-            Édition territoriale • Département de la Somme
+    <div className="min-h-screen bg-gradient-to-b from-[#07111F] via-[#091424] to-[#0B1728] text-slate-100">
+      <header className="bg-[#0B1728]/85 backdrop-blur-xl border-b border-white/10">
+        <div className="max-w-6xl mx-auto px-4 py-8 sm:py-11 space-y-5">
+          <div className="flex items-center justify-between gap-3 flex-wrap">
+            <span className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-[#1E4A5F]/70 border border-[#C8A04A]/45 text-xs font-extrabold text-[#F3DFAD]">
+              <LayoutGrid className="w-3.5 h-3.5 text-[#C8A04A]" /> Tout près ! • Portail territorial
+            </span>
+
+            <span className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-[#167D67]/30 border border-emerald-300/35 text-xs font-extrabold text-emerald-200">
+              <ShieldCheck className="w-3.5 h-3.5 text-emerald-300" />
+              Données ouvertes • Somme (80)
+            </span>
           </div>
 
-          <h1 className="text-3xl sm:text-4xl font-extrabold text-slate-900 tracking-tight leading-tight">
-            Les services utiles de votre quotidien,{" "}
-            <span className="text-somme-sea">au même endroit.</span>
-          </h1>
-
-          <p className="mt-4 text-base sm:text-lg text-slate-600 leading-relaxed">
-            <strong>Tout près !</strong> rassemble des services pratiques de proximité, gratuits et
-            sans publicité, conçus pour faciliter vos sorties, vos déplacements et votre vie
-            locale à partir de données publiques ouvertes.
-          </p>
+          <div>
+            <h1 className="text-3xl sm:text-5xl font-black tracking-tight text-white">
+              Tout près !
+            </h1>
+            <p className="text-sm sm:text-base text-slate-200/90 mt-2 max-w-2xl leading-relaxed">
+              Votre point d&apos;entrée modulaire pour sortir, consulter la météo locale et
+              retrouver les repères utiles sur le territoire.
+            </p>
+          </div>
         </div>
-      </section>
+      </header>
 
-      <section className="max-w-6xl mx-auto px-4 pb-12">
-        <div className="flex items-center justify-between mb-5">
-          <h2 className="text-sm font-bold uppercase tracking-wider text-slate-500">
-            Les services du portail
-          </h2>
-          <span className="text-xs text-slate-500">
-            {BRIQUES.filter((b) => b.status === "active").length} service actif •{" "}
-            {BRIQUES.filter((b) => b.status === "bientot").length} en développement
-          </span>
-        </div>
-
+      <main className="max-w-6xl mx-auto px-4 py-8 sm:py-10">
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
           {BRIQUES.map((brique) => {
+            const style = ACCENT_STYLES[brique.accentColor];
             const isActive = brique.status === "active";
 
             return (
               <article
                 key={brique.id}
-                className={`rounded-2xl border p-6 sm:p-7 flex flex-col justify-between transition ${
-                  isActive
-                    ? "bg-white border-somme-pebble shadow-xs hover:shadow-md hover:border-sky-300"
-                    : "bg-[#FAF6EE]/80 border-somme-pebble/80 opacity-85"
+                className={`rounded-3xl border ring-1 ring-white/15 p-6 sm:p-7 shadow-xl transition flex flex-col justify-between ${style.card} ${
+                  !isActive ? "opacity-85" : ""
                 }`}
               >
                 <div>
-                  <div className="flex items-start justify-between gap-4">
+                  <div className="flex items-center justify-between gap-3">
                     <div
-                      className={`w-12 h-12 rounded-2xl border flex items-center justify-center shrink-0 ${getAccentClasses(
-                        brique.accentColor,
-                        isActive
-                      )}`}
+                      className={`p-2.5 rounded-2xl border ${style.iconBox} ${style.iconText}`}
                     >
-                      <BriqueIcon name={brique.iconName} />
+                      <BriqueIcon name={brique.iconName} className="w-6 h-6" />
                     </div>
 
                     {brique.badge && (
                       <span
-                        className={`text-xs font-bold px-3 py-1 rounded-full ${
+                        className={`px-3 py-1 rounded-full text-xs font-extrabold border ${
                           isActive
-                            ? "bg-emerald-100 text-emerald-800"
-                            : "bg-slate-200/80 text-slate-600"
+                            ? "bg-[#31C6FF]/20 border-[#31C6FF]/45 text-white"
+                            : "bg-[#091524]/55 border-white/15 text-slate-200"
                         }`}
                       >
                         {brique.badge}
@@ -110,51 +130,44 @@ export default function HomePage() {
                     )}
                   </div>
 
-                  <div className="mt-5">
-                    <span className="text-xs font-semibold uppercase tracking-wide text-slate-500">
-                      {brique.subtitle}
-                    </span>
-                    <h3 className="text-xl font-extrabold text-slate-900 mt-0.5">
-                      {brique.title}
-                    </h3>
-                    <p className="text-sm text-slate-600 mt-2.5 leading-relaxed">
-                      {brique.description}
-                    </p>
-                  </div>
+                  <p className={`text-xs font-extrabold uppercase tracking-wider mt-4 ${style.iconText}`}>
+                    {brique.subtitle}
+                  </p>
+                  <h2 className="text-2xl font-black text-white mt-1">
+                    {brique.title}
+                  </h2>
+                  <p className="text-sm text-slate-100/90 mt-2 leading-relaxed">
+                    {brique.description}
+                  </p>
 
                   {isActive && brique.tiles && brique.tiles.length > 0 && (
-                    <div className="mt-5 pt-4 border-t border-somme-pebble/70">
-                      <span className="text-xs font-semibold text-slate-500 block mb-2.5">
-                        Accès directs :
-                      </span>
-                      <div className="flex flex-wrap gap-2">
-                        {brique.tiles.map((tile) => (
-                          <a
-                            key={tile.href}
-                            href={tile.href}
-                            className="inline-flex items-center gap-1 text-xs font-semibold text-somme-sea bg-[#FAF6EE] hover:bg-sky-50 border border-somme-pebble hover:border-sky-200 px-3 py-1.5 rounded-xl transition"
-                          >
-                            {tile.label}
-                            <ArrowUpRight className="w-3.5 h-3.5" />
-                          </a>
-                        ))}
-                      </div>
+                    <div className="mt-5 flex flex-wrap gap-2">
+                      {brique.tiles.map((tile) => (
+                        <a
+                          key={tile.href}
+                          href={tile.href}
+                          className={`inline-flex items-center gap-1 px-3 py-1.5 rounded-xl border text-xs font-extrabold transition ${style.tile}`}
+                        >
+                          <span>{tile.label}</span>
+                          <ArrowUpRight className="w-3.5 h-3.5 opacity-80" />
+                        </a>
+                      ))}
                     </div>
                   )}
                 </div>
 
-                <div className="mt-6 pt-4">
+                <div className="mt-6 pt-4 border-t border-white/15 flex items-center justify-between text-sm font-extrabold">
                   {isActive ? (
                     <a
                       href={brique.href}
-                      className="inline-flex items-center justify-center gap-2 w-full sm:w-auto bg-somme-sea hover:bg-somme-lagoon text-white font-semibold px-5 py-2.5 rounded-xl text-sm transition shadow-2xs"
+                      className={`inline-flex items-center gap-1.5 transition ${style.cta}`}
                     >
-                      Ouvrir le service
+                      <span>Ouvrir le service</span>
                       <ArrowUpRight className="w-4 h-4" />
                     </a>
                   ) : (
-                    <span className="inline-flex items-center text-xs font-medium text-slate-500">
-                      Alimentation automatisée Open Data en cours d&apos;intégration
+                    <span className="text-slate-200/80 text-xs font-bold">
+                      Brique en préparation
                     </span>
                   )}
                 </div>
@@ -162,50 +175,7 @@ export default function HomePage() {
             );
           })}
         </div>
-      </section>
-
-      <section className="max-w-6xl mx-auto px-4 pb-8">
-        <div className="bg-white rounded-2xl border border-somme-pebble p-6 sm:p-8 grid grid-cols-1 sm:grid-cols-3 gap-6">
-          <div className="flex items-start gap-3">
-            <div className="p-2.5 rounded-xl bg-sky-50 text-somme-sea shrink-0">
-              <Database className="w-5 h-5" />
-            </div>
-            <div>
-              <h3 className="text-sm font-bold text-slate-900">Données ouvertes (Open Data)</h3>
-              <p className="text-xs text-slate-600 mt-1 leading-relaxed">
-                Les informations sont issues de sources publiques officielles et actualisées
-                automatiquement.
-              </p>
-            </div>
-          </div>
-
-          <div className="flex items-start gap-3">
-            <div className="p-2.5 rounded-xl bg-emerald-50 text-somme-marsh shrink-0">
-              <ShieldCheck className="w-5 h-5" />
-            </div>
-            <div>
-              <h3 className="text-sm font-bold text-slate-900">Sans publicité ni pistage</h3>
-              <p className="text-xs text-slate-600 mt-1 leading-relaxed">
-                Une navigation rapide, claire et respectueuse de votre vie privée sur ordinateur
-                comme sur mobile.
-              </p>
-            </div>
-          </div>
-
-          <div className="flex items-start gap-3">
-            <div className="p-2.5 rounded-xl bg-amber-50 text-amber-600 shrink-0">
-              <Sparkles className="w-5 h-5" />
-            </div>
-            <div>
-              <h3 className="text-sm font-bold text-slate-900">Pensé pour le terrain</h3>
-              <p className="text-xs text-slate-600 mt-1 leading-relaxed">
-                Des services concrets conçus pour répondre en quelques secondes aux besoins du
-                quotidien local.
-              </p>
-            </div>
-          </div>
-        </div>
-      </section>
+      </main>
     </div>
   );
 }
