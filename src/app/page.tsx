@@ -50,12 +50,12 @@ export default function HomePage() {
           </div>
 
           <h1 className="text-3xl sm:text-4xl font-extrabold text-slate-900 tracking-tight leading-tight">
-            Les outils utiles de votre quotidien,{" "}
+            Les services utiles de votre quotidien,{" "}
             <span className="text-somme-sea">au même endroit.</span>
           </h1>
 
           <p className="mt-4 text-base sm:text-lg text-slate-600 leading-relaxed">
-            <strong>Tout près</strong> rassemble des services pratiques de proximité, gratuits et
+            <strong>Tout près !</strong> rassemble des services pratiques de proximité, gratuits et
             sans publicité, conçus pour faciliter vos sorties, vos déplacements et votre vie
             locale à partir de données publiques ouvertes.
           </p>
@@ -199,7 +199,7 @@ export default function HomePage() {
             <div>
               <h3 className="text-sm font-bold text-slate-900">Pensé pour le terrain</h3>
               <p className="text-xs text-slate-600 mt-1 leading-relaxed">
-                Des outils concrets conçus pour répondre en quelques secondes aux besoins du
+                Des services concrets conçus pour répondre en quelques secondes aux besoins du
                 quotidien local.
               </p>
             </div>
