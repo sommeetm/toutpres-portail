@@ -50,12 +50,22 @@ export const BRIQUES: BriqueItem[] = [
     title: "Météo & Conditions locales",
     subtitle: "Prévisions, vigilances & littoral",
     description:
-      "Bulletins communaux, rafales de vent, indices de balade et vigilances officielles alimentés en continu par les données publiques météorologiques.",
-    href: "#",
-    status: "bientot",
-    badge: "En préparation",
+      "Bulletins sectoriels dans la Somme, rafales de vent, créneaux secs, qualité de l'air et points de vigilance alimentés en continu par les données publiques météorologiques.",
+    href: "https://meteo.toutpres.org/somme/",
+    status: "active",
+    badge: "Disponible",
     iconName: "cloud",
     accentColor: "lagoon",
+    tiles: [
+      {
+        label: "Bulletin Somme (80)",
+        href: "https://meteo.toutpres.org/somme/",
+      },
+      {
+        label: "Tous les territoires",
+        href: "https://meteo.toutpres.org/",
+      },
+    ],
   },
   {
     id: "vie-pratique",
