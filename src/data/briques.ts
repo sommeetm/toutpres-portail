@@ -70,14 +70,20 @@ export const BRIQUES: BriqueItem[] = [
   {
     id: "vie-pratique",
     title: "Territoire & Vie pratique",
-    subtitle: "Communes, marchés & services",
+    subtitle: "Communes & services utiles",
     description:
-      "Repères du quotidien par commune : jours de marché hebdomadaires, équipements publics, lieux ressources et informations territoriales ouvertes.",
-    href: "#",
-    status: "bientot",
-    badge: "À venir",
+      "Repères du quotidien par commune dans la Somme : mairies, services publics, lieux ressources, géolocalisation et coordonnées utiles.",
+    href: "/somme",
+    status: "active",
+    badge: "Disponible",
     iconName: "map",
     accentColor: "marsh",
+    tiles: [
+      {
+        label: "Somme (80)",
+        href: "/somme",
+      },
+    ],
   },
   {
     id: "decouvertes",
