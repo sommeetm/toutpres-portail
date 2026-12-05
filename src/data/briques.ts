@@ -73,7 +73,7 @@ export const BRIQUES: BriqueItem[] = [
     subtitle: "Communes & services utiles",
     description:
       "Repères du quotidien par commune dans la Somme : mairies, services publics, lieux ressources, géolocalisation et coordonnées utiles.",
-    href: "/somme",
+    href: "https://territoire.toutpres.org/somme/",
     status: "active",
     badge: "Disponible",
     iconName: "map",
@@ -81,7 +81,7 @@ export const BRIQUES: BriqueItem[] = [
     tiles: [
       {
         label: "Somme (80)",
-        href: "/somme",
+        href: "https://territoire.toutpres.org/somme/",
       },
     ],
   },
