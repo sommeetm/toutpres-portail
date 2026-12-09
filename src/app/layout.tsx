@@ -17,9 +17,9 @@ const inter = Inter({
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://toutpres.org"),
-  title: "Tout près ! — Les services utiles de votre quotidien",
+  title: "Tout près ! dans la Somme — Les services utiles de votre quotidien",
   description:
-    "Les services utiles de votre quotidien, au même endroit.",
+    "Les services utiles de votre quotidien dans la Somme (80), au même endroit.",
 };
 
 const focusClass =
@@ -38,23 +38,28 @@ export default function RootLayout({
             <a
               href="https://toutpres.org/"
               className={`min-h-11 min-w-11 shrink-0 flex items-center justify-center rounded-control ${focusClass}`}
-              aria-label="Accueil Tout près !"
+              aria-label="Accueil Tout près ! dans la Somme"
             >
               <img
                 src="/logo-toutpres.svg"
-                alt="Tout près !"
+                alt="Tout près ! dans la Somme"
                 className="w-11 h-11 object-contain"
               />
             </a>
             <div className="min-w-0">
-              <a
-                href="https://toutpres.org/"
-                className={`inline-block font-display font-extrabold text-ink text-h2 leading-tight tracking-tight hover:text-primary transition rounded-control ${focusClass}`}
-              >
-                Tout près !
-              </a>
+              <div className="flex items-center gap-2 flex-wrap">
+                <a
+                  href="https://toutpres.org/"
+                  className={`inline-block font-display font-extrabold text-ink text-h2 leading-tight tracking-tight hover:text-primary transition rounded-control ${focusClass}`}
+                >
+                  Tout près !
+                </a>
+                <span className="px-2.5 py-0.5 rounded-full bg-surface/90 border border-line text-small font-display font-bold text-primary">
+                  dans la Somme
+                </span>
+              </div>
               <p className="text-small text-ink-soft truncate">
-                Les services utiles de votre quotidien, au même endroit.
+                Les services utiles de votre quotidien dans la Somme, au même endroit.
               </p>
             </div>
           </div>
@@ -66,13 +71,14 @@ export default function RootLayout({
           <div className="max-w-6xl mx-auto flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
             <div>
               <p className="font-display font-bold text-ink text-body">
-                Tout près ! <span className="text-primary font-semibold">• toutpres.org</span>
+                Tout près ! dans la Somme{" "}
+                <span className="text-primary font-semibold">• toutpres.org</span>
               </p>
               <p className="text-small text-ink-soft mt-1">
-                Les services utiles de votre quotidien, au même endroit.
+                Les services utiles de votre quotidien dans la Somme, au même endroit.
               </p>
             </div>
-            <p className="text-small text-ink-soft">© 2026 Tout près !</p>
+            <p className="text-small text-ink-soft">© 2026 Tout près ! dans la Somme</p>
           </div>
         </footer>
 
