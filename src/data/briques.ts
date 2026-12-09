@@ -90,11 +90,17 @@ export const BRIQUES: BriqueItem[] = [
     title: "Balades & Patrimoine",
     subtitle: "Itinéraires & pépites locales",
     description:
-      "Parcours de découverte, sites naturels préservés, points d'intérêt culturels et idées de promenades accessibles toute l'année.",
-    href: "#",
-    status: "bientot",
-    badge: "À venir",
+      "Parcours de découverte, sites naturels préservés, points d'intérêt culturels et idées de promenades accessibles toute l'année dans la Somme.",
+    href: "https://balades.toutpres.org/",
+    status: "active",
+    badge: "Disponible",
     iconName: "compass",
     accentColor: "amber",
+    tiles: [
+      {
+        label: "Somme (80)",
+        href: "https://balades.toutpres.org/",
+      },
+    ],
   },
 ];
