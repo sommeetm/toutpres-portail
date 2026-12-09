@@ -7,45 +7,53 @@ import {
 } from "lucide-react";
 import { BRIQUES, type BriqueItem } from "@/data/briques";
 
-const ACCENT_STYLES: Record<
+const UNIVERS_STYLES: Record<
   BriqueItem["accentColor"],
   {
-    card: string;
-    iconBox: string;
-    iconText: string;
+    tileBg: string;
+    border: string;
+    iconColor: string;
+    badge: string;
     cta: string;
-    tile: string;
+    subLink: string;
   }
 > = {
   sea: {
-    card: "bg-gradient-to-br from-[#275E78] to-[#1E4A5F] border-[#31C6FF]/40 hover:border-[#31C6FF]",
-    iconBox: "bg-[#091524]/45 border-white/15",
-    iconText: "text-[#9BE3FF]",
-    cta: "text-[#31C6FF] hover:text-white",
-    tile: "bg-[#091524]/50 hover:bg-[#091524]/75 border-white/15 text-slate-100",
+    tileBg: "bg-agenda-tint",
+    border: "border-line hover:border-agenda",
+    iconColor: "text-agenda",
+    badge: "bg-surface text-agenda border-agenda/30",
+    cta: "text-agenda hover:underline",
+    subLink: "bg-surface text-ink border-line hover:border-agenda",
   },
   lagoon: {
-    card: "bg-gradient-to-br from-[#1B7785] to-[#15606B] border-teal-300/35 hover:border-teal-200",
-    iconBox: "bg-[#091F24]/45 border-white/15",
-    iconText: "text-teal-200",
-    cta: "text-teal-200 hover:text-white",
-    tile: "bg-[#091F24]/50 hover:bg-[#091F24]/75 border-white/15 text-teal-50",
+    tileBg: "bg-meteo-tint",
+    border: "border-line hover:border-meteo",
+    iconColor: "text-meteo",
+    badge: "bg-surface text-meteo border-meteo/30",
+    cta: "text-meteo hover:underline",
+    subLink: "bg-surface text-ink border-line hover:border-meteo",
   },
   marsh: {
-    card: "bg-gradient-to-br from-[#1C987D] to-[#167D67] border-emerald-200/35 hover:border-emerald-200",
-    iconBox: "bg-[#092B23]/55 border-white/15",
-    iconText: "text-emerald-200",
-    cta: "text-emerald-100 hover:text-white",
-    tile: "bg-[#092B23]/55 hover:bg-[#092B23]/75 border-white/15 text-emerald-50",
+    tileBg: "bg-territoire-tint",
+    border: "border-line hover:border-territoire",
+    iconColor: "text-territoire",
+    badge: "bg-surface text-territoire border-territoire/30",
+    cta: "text-territoire hover:underline",
+    subLink: "bg-surface text-ink border-line hover:border-territoire",
   },
   amber: {
-    card: "bg-gradient-to-br from-[#6770A6] to-[#555C8A] border-indigo-200/35 hover:border-[#C8A04A]",
-    iconBox: "bg-[#191E3B]/55 border-white/15",
-    iconText: "text-[#F3DFAD]",
-    cta: "text-[#F3DFAD] hover:text-white",
-    tile: "bg-[#191E3B]/55 hover:bg-[#191E3B]/75 border-white/15 text-indigo-50",
+    tileBg: "bg-balades-tint",
+    border: "border-line",
+    iconColor: "text-balades",
+    badge: "bg-surface text-ink-soft border-line",
+    cta: "text-ink-soft",
+    subLink: "bg-surface text-ink border-line",
   },
 };
+
+const focusClass =
+  "focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary";
 
 function BriqueIcon({
   name,
@@ -56,91 +64,90 @@ function BriqueIcon({
 }) {
   switch (name) {
     case "calendar":
-      return <Calendar className={className} />;
+      return <Calendar className={className} aria-hidden />;
     case "cloud":
-      return <CloudSun className={className} />;
+      return <CloudSun className={className} aria-hidden />;
     case "map":
-      return <MapPin className={className} />;
+      return <MapPin className={className} aria-hidden />;
     case "compass":
-      return <Compass className={className} />;
+      return <Compass className={className} aria-hidden />;
   }
 }
 
 export default function PortailHomePage() {
   return (
-    <div className="bg-gradient-to-b from-[#07111F] via-[#091424] to-[#0B1728] text-slate-100">
-      <main className="max-w-6xl mx-auto px-4 py-8 sm:py-10">
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+    <div className="bg-sable text-ink">
+      <div className="max-w-6xl mx-auto px-4 pt-8 pb-10 space-y-6">
+        <h1 className="font-display text-h1 font-extrabold tracking-tight text-ink">
+          Bonjour ! Que cherchez-vous aujourd&apos;hui ?
+        </h1>
+
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
           {BRIQUES.map((brique) => {
-            const style = ACCENT_STYLES[brique.accentColor];
+            const style = UNIVERS_STYLES[brique.accentColor];
             const isActive = brique.status === "active";
+            const statusLabel = isActive
+              ? brique.badge || "Disponible"
+              : "Bientôt disponible";
 
             return (
               <article
                 key={brique.id}
-                className={`rounded-3xl border ring-1 ring-white/15 p-6 sm:p-7 shadow-xl transition flex flex-col justify-between ${style.card} ${
-                  !isActive ? "opacity-85" : ""
-                }`}
+                className={`rounded-card border p-6 shadow-card flex flex-col justify-between transition ${
+                  style.tileBg
+                } ${style.border} ${!isActive ? "opacity-85" : ""}`}
               >
                 <div>
                   <div className="flex items-center justify-between gap-3">
                     <div
-                      className={`p-2.5 rounded-2xl border ${style.iconBox} ${style.iconText}`}
+                      className={`w-[52px] h-[52px] rounded-control bg-surface border border-line flex items-center justify-center shrink-0 ${style.iconColor}`}
                     >
                       <BriqueIcon name={brique.iconName} className="w-6 h-6" />
                     </div>
 
-                    {brique.badge && (
-                      <span
-                        className={`px-3 py-1 rounded-full text-xs font-extrabold border ${
-                          isActive
-                            ? "bg-[#31C6FF]/20 border-[#31C6FF]/45 text-white"
-                            : "bg-[#091524]/55 border-white/15 text-slate-200"
-                        }`}
-                      >
-                        {brique.badge}
-                      </span>
-                    )}
+                    <span
+                      className={`px-3 py-1 rounded-full text-small font-display font-bold border ${style.badge}`}
+                    >
+                      {statusLabel}
+                    </span>
                   </div>
 
-                  <p className={`text-xs font-extrabold uppercase tracking-wider mt-4 ${style.iconText}`}>
-                    {brique.subtitle}
-                  </p>
-                  <h2 className="text-2xl font-black text-white mt-1">
+                  <h2 className="font-display text-[19px] leading-snug font-extrabold text-ink mt-4">
                     {brique.title}
                   </h2>
-                  <p className="text-sm text-slate-100/90 mt-2 leading-relaxed">
+
+                  <p className="text-[14px] text-ink-soft mt-1.5 line-clamp-1">
                     {brique.description}
                   </p>
 
                   {isActive && brique.tiles && brique.tiles.length > 0 && (
-                    <div className="mt-5 flex flex-wrap gap-2">
+                    <div className="mt-4 flex flex-wrap gap-2">
                       {brique.tiles.map((tile) => (
                         <a
                           key={tile.href}
                           href={tile.href}
-                          className={`inline-flex items-center gap-1 px-3 py-1.5 rounded-xl border text-xs font-extrabold transition ${style.tile}`}
+                          className={`min-h-11 inline-flex items-center gap-1 px-3.5 py-2 rounded-control border text-small font-display font-bold transition ${style.subLink} ${focusClass}`}
                         >
                           <span>{tile.label}</span>
-                          <ArrowUpRight className="w-3.5 h-3.5 opacity-80" />
+                          <ArrowUpRight className="w-4 h-4 shrink-0" aria-hidden />
                         </a>
                       ))}
                     </div>
                   )}
                 </div>
 
-                <div className="mt-6 pt-4 border-t border-white/15 flex items-center justify-between text-sm font-extrabold">
+                <div className="mt-5 pt-4 border-t border-line flex items-center justify-between">
                   {isActive ? (
                     <a
                       href={brique.href}
-                      className={`inline-flex items-center gap-1.5 transition ${style.cta}`}
+                      className={`min-h-11 inline-flex items-center gap-1.5 text-body font-display font-extrabold transition rounded-control ${style.cta} ${focusClass}`}
                     >
-                      <span>Ouvrir le service</span>
-                      <ArrowUpRight className="w-4 h-4" />
+                      <span>Ouvrir</span>
+                      <ArrowUpRight className="w-4 h-4 shrink-0" aria-hidden />
                     </a>
                   ) : (
-                    <span className="text-slate-200/80 text-xs font-bold">
-                      Brique en préparation
+                    <span className="text-small font-display font-bold text-ink-soft">
+                      Bientôt disponible
                     </span>
                   )}
                 </div>
@@ -148,7 +155,7 @@ export default function PortailHomePage() {
             );
           })}
         </div>
-      </main>
+      </div>
     </div>
   );
 }
