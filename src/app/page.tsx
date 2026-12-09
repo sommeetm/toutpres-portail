@@ -89,9 +89,14 @@ export default function PortailHomePage() {
   return (
     <div className="bg-sable text-ink">
       <div className="max-w-6xl mx-auto px-4 pt-8 pb-10 space-y-6">
-        <h1 className="font-display text-h1 font-extrabold tracking-tight text-ink">
-          Bonjour ! Que cherchez-vous aujourd&apos;hui ?
-        </h1>
+        <div className="space-y-1.5">
+          <p className="text-small font-display font-extrabold uppercase tracking-wider text-primary">
+            Tout près ! dans la Somme
+          </p>
+          <h1 className="font-display text-h1 font-extrabold tracking-tight text-ink">
+            Bonjour ! Que cherchez-vous aujourd&apos;hui ?
+          </h1>
+        </div>
 
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
           {BRIQUES.map((brique) => {
