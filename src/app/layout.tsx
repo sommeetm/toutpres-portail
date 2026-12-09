@@ -19,7 +19,7 @@ export const metadata: Metadata = {
   metadataBase: new URL("https://toutpres.org"),
   title: "Tout près ! dans la Somme — Les services utiles de votre quotidien",
   description:
-    "Les services utiles de votre quotidien dans la Somme (80), au même endroit.",
+    "Les services utiles de votre quotidien dans la Somme, au même endroit.",
 };
 
 const focusClass =
@@ -47,19 +47,14 @@ export default function RootLayout({
               />
             </a>
             <div className="min-w-0">
-              <div className="flex items-center gap-2 flex-wrap">
-                <a
-                  href="https://toutpres.org/"
-                  className={`inline-block font-display font-extrabold text-ink text-h2 leading-tight tracking-tight hover:text-primary transition rounded-control ${focusClass}`}
-                >
-                  Tout près !
-                </a>
-                <span className="px-2.5 py-0.5 rounded-full bg-surface/90 border border-line text-small font-display font-bold text-primary">
-                  dans la Somme
-                </span>
-              </div>
+              <a
+                href="https://toutpres.org/"
+                className={`inline-block font-display font-extrabold text-ink text-h2 leading-tight tracking-tight hover:text-primary transition rounded-control ${focusClass}`}
+              >
+                Tout près ! dans la Somme
+              </a>
               <p className="text-small text-ink-soft truncate">
-                Les services utiles de votre quotidien dans la Somme, au même endroit.
+                Les services utiles de votre quotidien, au même endroit.
               </p>
             </div>
           </div>
