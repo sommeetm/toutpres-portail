@@ -55,6 +55,17 @@ const UNIVERS_STYLES: Record<
 const focusClass =
   "focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary";
 
+function isTerritoiresVoisinsTile(tile: NonNullable<BriqueItem["tiles"]>[number]) {
+  const labelNorm = tile.label.trim().toLowerCase();
+  const hrefNorm = tile.href.trim().toLowerCase();
+  return (
+    labelNorm.includes("territoires") ||
+    labelNorm.includes("voisins") ||
+    hrefNorm.includes("territoire") ||
+    hrefNorm.includes("voisin")
+  );
+}
+
 function BriqueIcon({
   name,
   className,
@@ -122,16 +133,33 @@ export default function PortailHomePage() {
 
                   {isActive && brique.tiles && brique.tiles.length > 0 && (
                     <div className="mt-4 flex flex-wrap gap-2">
-                      {brique.tiles.map((tile) => (
-                        <a
-                          key={tile.href}
-                          href={tile.href}
-                          className={`min-h-11 inline-flex items-center gap-1 px-3.5 py-2 rounded-control border text-small font-display font-bold transition ${style.subLink} ${focusClass}`}
-                        >
-                          <span>{tile.label}</span>
-                          <ArrowUpRight className="w-4 h-4 shrink-0" aria-hidden />
-                        </a>
-                      ))}
+                      {brique.tiles.map((tile, idx) => {
+                        if (isTerritoiresVoisinsTile(tile)) {
+                          return (
+                            <span
+                              key={`${tile.href}-${idx}`}
+                              aria-disabled="true"
+                              className="min-h-11 inline-flex items-center gap-1.5 px-3.5 py-2 rounded-control border border-line bg-surface/80 text-small font-display font-semibold text-ink-soft opacity-75 cursor-not-allowed select-none"
+                            >
+                              <span>Territoires voisins</span>
+                              <span className="text-[13px] font-normal text-ink-soft">
+                                · Bientôt disponible
+                              </span>
+                            </span>
+                          );
+                        }
+
+                        return (
+                          <a
+                            key={`${tile.href}-${idx}`}
+                            href={tile.href}
+                            className={`min-h-11 inline-flex items-center gap-1 px-3.5 py-2 rounded-control border text-small font-display font-bold transition ${style.subLink} ${focusClass}`}
+                          >
+                            <span>{tile.label}</span>
+                            <ArrowUpRight className="w-4 h-4 shrink-0" aria-hidden />
+                          </a>
+                        );
+                      })}
                     </div>
                   )}
                 </div>
