@@ -1,5 +1,19 @@
 import type { Metadata } from "next";
+import { Nunito, Inter } from "next/font/google";
 import "./globals.css";
+import BottomNav from "@/components/BottomNav";
+
+const nunito = Nunito({
+  subsets: ["latin"],
+  weight: ["700", "800"],
+  variable: "--font-nunito",
+});
+
+const inter = Inter({
+  subsets: ["latin"],
+  weight: ["400", "500", "600", "700"],
+  variable: "--font-inter",
+});
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://toutpres.org"),
@@ -8,36 +22,38 @@ export const metadata: Metadata = {
     "Les services utiles de votre quotidien, au même endroit.",
 };
 
+const focusClass =
+  "focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary";
+
 export default function RootLayout({
   children,
 }: {
   children: React.ReactNode;
 }) {
   return (
-    <html lang="fr" className="bg-[#07111F]">
-      <body className="min-h-screen flex flex-col bg-gradient-to-b from-[#07111F] via-[#091424] to-[#0B1728] text-slate-100 antialiased selection:bg-[#31C6FF]/30 selection:text-white">
-        {/* Bandeau supérieur compact avec logo et titre, sans bouton jaune */}
-        <header className="bg-gradient-to-r from-[#1E4A5F] via-[#185665] to-[#15606B] border-b border-white/15">
-          <div className="max-w-6xl mx-auto px-4 py-3.5 flex items-center gap-3.5">
+    <html lang="fr" className={`${nunito.variable} ${inter.variable}`}>
+      <body className="min-h-screen flex flex-col bg-sable pb-24 font-sans text-body text-ink antialiased">
+        <header className="bg-gradient-to-b from-[#D4EEE7] to-sable border-b border-line">
+          <div className="max-w-6xl mx-auto px-4 py-4 flex items-center gap-3.5">
             <a
               href="https://toutpres.org/"
-              className="shrink-0 flex items-center"
+              className={`min-h-11 min-w-11 shrink-0 flex items-center justify-center rounded-control ${focusClass}`}
               aria-label="Accueil Tout près !"
             >
               <img
                 src="/logo-toutpres.svg"
                 alt="Tout près !"
-                className="w-10 h-10 object-contain"
+                className="w-11 h-11 object-contain"
               />
             </a>
             <div className="min-w-0">
               <a
                 href="https://toutpres.org/"
-                className="block font-black text-white text-base sm:text-lg leading-tight tracking-tight hover:text-[#9BE3FF] transition"
+                className={`inline-block font-display font-extrabold text-ink text-h2 leading-tight tracking-tight hover:text-primary transition rounded-control ${focusClass}`}
               >
                 Tout près !
               </a>
-              <p className="text-xs text-slate-100/85 truncate">
+              <p className="text-small text-ink-soft truncate">
                 Les services utiles de votre quotidien, au même endroit.
               </p>
             </div>
@@ -46,19 +62,21 @@ export default function RootLayout({
 
         <main className="flex-1">{children}</main>
 
-        <footer className="bg-[#07111F] border-t border-white/10 text-slate-300 py-8 px-4">
+        <footer className="bg-surface border-t border-line text-ink-soft py-8 px-4">
           <div className="max-w-6xl mx-auto flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
             <div>
-              <p className="font-bold text-white text-sm">
-                Tout près ! <span className="text-[#31C6FF] font-semibold">• toutpres.org</span>
+              <p className="font-display font-bold text-ink text-body">
+                Tout près ! <span className="text-primary font-semibold">• toutpres.org</span>
               </p>
-              <p className="text-xs text-slate-300/80 mt-1">
+              <p className="text-small text-ink-soft mt-1">
                 Les services utiles de votre quotidien, au même endroit.
               </p>
             </div>
-            <p className="text-xs text-slate-400">© 2026 Tout près !</p>
+            <p className="text-small text-ink-soft">© 2026 Tout près !</p>
           </div>
         </footer>
+
+        <BottomNav active="accueil" />
       </body>
     </html>
   );
