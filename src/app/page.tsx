@@ -90,9 +90,6 @@ export default function PortailHomePage() {
     <div className="bg-sable text-ink">
       <div className="max-w-6xl mx-auto px-4 pt-8 pb-10 space-y-6">
         <div className="space-y-1.5">
-          <p className="text-small font-display font-extrabold uppercase tracking-wider text-primary">
-            Tout près ! dans la Somme
-          </p>
           <h1 className="font-display text-h1 font-extrabold tracking-tight text-ink">
             Bonjour ! Que cherchez-vous aujourd&apos;hui ?
           </h1>
