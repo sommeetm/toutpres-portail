@@ -44,11 +44,11 @@ const UNIVERS_STYLES: Record<
   },
   amber: {
     tileBg: "bg-balades-tint",
-    border: "border-line",
+    border: "border-line hover:border-balades",
     iconColor: "text-balades",
-    badge: "bg-surface text-ink-soft border-line",
-    cta: "text-ink-soft",
-    subLink: "bg-surface text-ink border-line",
+    badge: "bg-surface text-balades border-balades/30",
+    cta: "text-balades hover:underline",
+    subLink: "bg-surface text-ink border-line hover:border-balades",
   },
 };
 
