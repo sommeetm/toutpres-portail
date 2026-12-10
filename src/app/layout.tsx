@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import type { CSSProperties, ReactNode } from "react";
 import "./globals.css";
 import BottomNav from "@/components/BottomNav";
+import { InstallTopBanner } from "@/components/InstallTopBanner";
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://toutpres.org"),
@@ -56,6 +57,8 @@ export default function RootLayout({ children }: { children: ReactNode }) {
         />
       </head>
       <body className="min-h-screen flex flex-col bg-sable pb-24 font-sans text-body text-ink antialiased">
+        <InstallTopBanner />
+
         <header className="bg-gradient-to-b from-[#D4EEE7] to-sable border-b border-line">
           <div className="max-w-6xl mx-auto px-4 py-6 sm:py-8">
             <div className="flex items-center justify-between gap-3 flex-wrap">
