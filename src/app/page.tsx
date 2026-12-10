@@ -6,7 +6,6 @@ import {
   MapPin,
 } from "lucide-react";
 import { BRIQUES, type BriqueItem } from "@/data/briques";
-import { InstallAppButton } from "@/components/InstallAppButton";
 
 const UNIVERS_STYLES: Record<
   BriqueItem["accentColor"],
@@ -92,14 +91,10 @@ export default function PortailHomePage() {
   return (
     <div className="bg-sable text-ink">
       <div className="max-w-6xl mx-auto px-4 pt-8 pb-10 space-y-6">
-        <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
-          <div className="space-y-1.5">
-            <h1 className="font-display text-h1 font-extrabold tracking-tight text-ink">
-              Bonjour ! Que cherchez-vous aujourd&apos;hui ?
-            </h1>
-          </div>
-
-          <InstallAppButton />
+        <div className="space-y-1.5">
+          <h1 className="font-display text-h1 font-extrabold tracking-tight text-ink">
+            Bonjour ! Que cherchez-vous aujourd&apos;hui ?
+          </h1>
         </div>
 
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
