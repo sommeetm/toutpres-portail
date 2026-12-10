@@ -1,37 +1,60 @@
 import type { Metadata } from "next";
-import { Nunito, Inter } from "next/font/google";
+import type { CSSProperties, ReactNode } from "react";
 import "./globals.css";
 import BottomNav from "@/components/BottomNav";
 
-const nunito = Nunito({
-  subsets: ["latin"],
-  weight: ["700", "800"],
-  variable: "--font-nunito",
-});
-
-const inter = Inter({
-  subsets: ["latin"],
-  weight: ["400", "500", "600", "700"],
-  variable: "--font-inter",
-});
-
 export const metadata: Metadata = {
   metadataBase: new URL("https://toutpres.org"),
-  title: "Tout près ! dans la Somme — Les services utiles de votre quotidien",
+  title: "Tout près ! dans la Somme",
   description:
-    "Les services utiles de votre quotidien dans la Somme, au même endroit.",
+    "Sorties, météo, services et balades dans la Somme, au même endroit.",
+  manifest: "/manifest.json",
+  appleWebApp: {
+    capable: true,
+    statusBarStyle: "default",
+    title: "Tout près !",
+  },
+  icons: [
+    { rel: "icon", url: "/favicon.ico" },
+    { rel: "apple-touch-icon", url: "/icon-192.png", sizes: "192x192" },
+    { rel: "icon", url: "/icon-192.png", sizes: "192x192" },
+    { rel: "icon", url: "/icon-512.png", sizes: "512x512" },
+  ],
+  openGraph: {
+    title: "Tout près ! dans la Somme",
+    description:
+      "Sorties, météo, services et balades dans la Somme, au même endroit.",
+    locale: "fr_FR",
+    type: "website",
+  },
 };
 
 const focusClass =
   "focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary";
 
-export default function RootLayout({
-  children,
-}: {
-  children: React.ReactNode;
-}) {
+export default function RootLayout({ children }: { children: ReactNode }) {
   return (
-    <html lang="fr" className={`${nunito.variable} ${inter.variable}`}>
+    <html
+      lang="fr"
+      style={
+        {
+          "--font-nunito": "'Nunito', sans-serif",
+          "--font-inter": "'Inter', sans-serif",
+        } as CSSProperties
+      }
+    >
+      <head>
+        <link rel="preconnect" href="https://fonts.googleapis.com" />
+        <link
+          rel="preconnect"
+          href="https://fonts.gstatic.com"
+          crossOrigin="anonymous"
+        />
+        <link
+          rel="stylesheet"
+          href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Nunito:wght@700;800&display=swap"
+        />
+      </head>
       <body className="min-h-screen flex flex-col bg-sable pb-24 font-sans text-body text-ink antialiased">
         <header className="bg-gradient-to-b from-[#D4EEE7] to-sable border-b border-line">
           <div className="max-w-6xl mx-auto px-4 py-6 sm:py-8">
@@ -74,10 +97,12 @@ export default function RootLayout({
                 <span className="text-primary font-semibold">• toutpres.org</span>
               </p>
               <p className="text-small text-ink-soft mt-1">
-                Les services utiles de votre quotidien dans la Somme, au même endroit.
+                Sorties, météo, services et balades dans la Somme, au même endroit.
               </p>
             </div>
-            <p className="text-small text-ink-soft">© 2026 Tout près ! dans la Somme</p>
+            <p className="text-small text-ink-soft">
+              © 2026 Tout près ! dans la Somme
+            </p>
           </div>
         </footer>
 
