@@ -45,19 +45,19 @@ const SLIDES: SlideItem[] = [
     badge: "Bienvenue sur toutpres.org",
     headerTint: "bg-primary-tint",
     badgeColor: "text-primary",
-    title: "Tout près de chez vous, dans la Somme",
+    title: "Tout près de chez vous",
     subtitle:
-      "Votre portail local pour retrouver en un clin d'œil sorties, balades, patrimoine, services de proximité et météo.",
+      "Un point d'entrée simple pour retrouver sorties, balades, patrimoine, services de proximité et météo, conçu pour s'étendre à d'autres territoires.",
     highlights: [
       {
-        label: "100 % pensé pour la Somme (80)",
-        detail: "Des infos utiles et vérifiées, du littoral picard aux vallées et villages.",
+        label: "Ancrage local & évolutif",
+        detail: "Des infos utiles au plus près du terrain, avec une base appelée à s'élargir.",
         icon: "map",
         iconBg: "bg-territoire-tint text-territoire",
       },
       {
-        label: "4 univers réunis au même endroit",
-        detail: "Passez librement d'une brique à l'autre, sur mobile comme sur ordinateur.",
+        label: "4 univers au même endroit",
+        detail: "Naviguez facilement d'une brique à l'autre, sur mobile comme sur ordinateur.",
         icon: "compass",
         iconBg: "bg-primary-tint text-primary",
       },
@@ -70,23 +70,17 @@ const SLIDES: SlideItem[] = [
     badgeColor: "text-balades",
     title: "Des idées de sorties, à pied ou à vélo",
     subtitle:
-      "Consultez l'agenda des événements près de chez vous ou composez une balade sur mesure parmi 600 sentiers, sites naturels et monuments.",
+      "Consultez l'agenda local ou générez un parcours sur mesure parmi sentiers, sites naturels, patrimoine et tracés GPX.",
     highlights: [
       {
-        label: "Agenda & sorties datées",
-        detail: "Marchés, spectacles, expos et rendez-vous locaux classés par date et proximité.",
-        icon: "calendar",
-        iconBg: "bg-agenda-tint text-agenda",
-      },
-      {
-        label: "Générateur d'idées de balades",
-        detail: "Choisissez votre commune, votre temps et votre mode : à pied ou à vélo.",
+        label: "Agenda & balades sur mesure",
+        detail: "Événements datés, lieux à explorer et générateur de boucles à pied ou à vélo.",
         icon: "footprints",
         iconBg: "bg-balades-tint text-balades",
       },
       {
-        label: "Tracés GPX & itinéraires",
-        detail: "Visualisez les parcours sur la carte et lancez le guidage en un clic.",
+        label: "Carte, GPX & itinéraires",
+        detail: "Visualisez les parcours sur la carte et ouvrez le guidage en un clic.",
         icon: "bike",
         iconBg: "bg-amber-tint text-amber-ink",
       },
@@ -99,17 +93,17 @@ const SLIDES: SlideItem[] = [
     badgeColor: "text-meteo",
     title: "Pratique pour organiser votre journée",
     subtitle:
-      "Retrouvez les services utiles autour de vous et vérifiez la météo locale avant de prendre la route ou les sentiers.",
+      "Gardez à portée de main les repères utiles autour de vous et les prévisions météo pour adapter vos sorties.",
     highlights: [
       {
-        label: "Services & repères locaux",
-        detail: "Accédez rapidement aux informations pratiques de votre secteur.",
-        icon: "map",
-        iconBg: "bg-territoire-tint text-territoire",
+        label: "Services de proximité",
+        detail: "Retrouvez rapidement les infos et ressources utiles près de chez vous.",
+        icon: "calendar",
+        iconBg: "bg-agenda-tint text-agenda",
       },
       {
-        label: "Météo dans la Somme",
-        detail: "Anticipez le temps du jour pour adapter vos sorties et balades.",
+        label: "Météo locale",
+        detail: "Anticipez les conditions du jour avant de partir en balade ou en sortie.",
         icon: "cloud",
         iconBg: "bg-meteo-tint text-meteo",
       },
@@ -171,18 +165,18 @@ export default function WelcomeSlides() {
       role="dialog"
       aria-modal="true"
       aria-labelledby="welcome-slide-title"
-      className="fixed inset-0 z-50 flex items-center justify-center bg-ink/50 p-4 backdrop-blur-[2px]"
+      className="fixed inset-0 z-50 flex items-center justify-center bg-ink/50 p-3 pb-20 sm:p-4 sm:pb-4 backdrop-blur-[2px]"
     >
-      <div className="w-full max-w-xl rounded-card border border-line bg-surface shadow-card overflow-hidden">
+      <div className="w-full max-w-xl max-h-[calc(100dvh-6rem)] sm:max-h-[90dvh] flex flex-col rounded-card border border-line bg-surface shadow-card overflow-hidden">
         {/* En-tête charté selon l'univers de la slide */}
         <div
-          className={`flex items-center justify-between gap-3 border-b border-line px-5 py-4 transition-colors ${current.headerTint}`}
+          className={`flex items-center justify-between gap-2.5 border-b border-line px-4 py-3 sm:px-5 sm:py-4 shrink-0 transition-colors ${current.headerTint}`}
         >
-          <div className="flex items-center gap-2.5 min-w-0">
+          <div className="flex items-center gap-2 min-w-0">
             <img
               src="/logo-toutpres.svg"
-              alt="Tout près ! dans la Somme"
-              className="h-9 w-9 rounded-full object-cover shrink-0"
+              alt="Tout près !"
+              className="h-8 w-8 sm:h-9 sm:w-9 rounded-full object-cover shrink-0"
             />
             <span
               className={`inline-flex items-center gap-1.5 rounded-full bg-surface px-3 py-1 text-xs font-display font-bold border border-line truncate ${current.badgeColor}`}
@@ -196,31 +190,31 @@ export default function WelcomeSlides() {
             type="button"
             onClick={handleDismiss}
             aria-label="Ignorer la présentation"
-            className="min-h-10 min-w-10 inline-flex items-center justify-center rounded-control bg-surface border border-line text-ink hover:bg-sable transition cursor-pointer"
+            className="min-h-10 min-w-10 inline-flex items-center justify-center rounded-control bg-surface border border-line text-ink hover:bg-sable transition cursor-pointer shrink-0"
           >
             <X className="h-4 w-4" aria-hidden />
           </button>
         </div>
 
-        {/* Contenu de la slide */}
-        <div className="p-5 sm:p-6 space-y-5">
-          <div className="space-y-2">
+        {/* Contenu scrollable si besoin sur très petit écran */}
+        <div className="p-4 sm:p-6 space-y-4 sm:space-y-5 overflow-y-auto">
+          <div className="space-y-1.5">
             <h2
               id="welcome-slide-title"
-              className="font-display text-h2 sm:text-2xl font-extrabold tracking-tight text-ink"
+              className="font-display text-xl sm:text-2xl font-extrabold tracking-tight text-ink leading-snug"
             >
               {current.title}
             </h2>
-            <p className="text-body text-ink-soft leading-relaxed">
+            <p className="text-small sm:text-body text-ink-soft leading-relaxed">
               {current.subtitle}
             </p>
           </div>
 
-          <ul className="space-y-2.5">
+          <ul className="space-y-2">
             {current.highlights.map((item) => (
               <li
                 key={item.label}
-                className="flex items-start gap-3 rounded-control border border-line bg-sable p-3"
+                className="flex items-start gap-3 rounded-control border border-line bg-sable p-2.5 sm:p-3"
               >
                 <div
                   className={`mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-line ${item.iconBg}`}
@@ -231,7 +225,7 @@ export default function WelcomeSlides() {
                   <p className="text-small font-display font-bold text-ink">
                     {item.label}
                   </p>
-                  <p className="text-small text-ink-soft leading-snug">
+                  <p className="text-xs sm:text-small text-ink-soft leading-snug">
                     {item.detail}
                   </p>
                 </div>
@@ -240,7 +234,7 @@ export default function WelcomeSlides() {
           </ul>
 
           {/* Progression */}
-          <div className="flex items-center justify-between gap-3 pt-1">
+          <div className="flex items-center justify-between gap-3 pt-0.5">
             <span className="text-xs font-display font-bold text-ink-soft">
               Étape {step + 1} sur {SLIDES.length}
             </span>
@@ -269,24 +263,24 @@ export default function WelcomeSlides() {
           </div>
 
           {/* Case à cocher */}
-          <label className="flex items-center gap-2.5 rounded-control bg-sable px-3.5 py-2.5 border border-line cursor-pointer select-none">
+          <label className="flex items-center gap-2.5 rounded-control bg-sable px-3 py-2 sm:px-3.5 sm:py-2.5 border border-line cursor-pointer select-none">
             <input
               type="checkbox"
               checked={dontShowAgain}
               onChange={(e) => setDontShowAgain(e.target.checked)}
-              className="h-4 w-4 rounded border-line text-primary focus:ring-primary cursor-pointer"
+              className="h-4 w-4 rounded border-line text-primary focus:ring-primary cursor-pointer shrink-0"
             />
-            <span className="text-small font-medium text-ink">
+            <span className="text-xs sm:text-small font-medium text-ink">
               Ne plus afficher au prochain lancement
             </span>
           </label>
 
           {/* Boutons d'action */}
-          <div className="flex flex-wrap items-center justify-between gap-2.5 pt-1">
+          <div className="flex flex-wrap items-center justify-between gap-2 pt-0.5">
             <button
               type="button"
               onClick={handleDismiss}
-              className="min-h-11 px-4 py-2 rounded-control bg-sable hover:bg-line/50 border border-line text-small font-display font-bold text-ink-soft hover:text-ink transition cursor-pointer"
+              className="min-h-10 sm:min-h-11 px-3.5 py-2 rounded-control bg-sable hover:bg-line/50 border border-line text-xs sm:text-small font-display font-bold text-ink-soft hover:text-ink transition cursor-pointer"
             >
               Ignorer la présentation
             </button>
@@ -296,7 +290,7 @@ export default function WelcomeSlides() {
                 <button
                   type="button"
                   onClick={() => setStep((prev) => Math.max(0, prev - 1))}
-                  className="min-h-11 inline-flex items-center gap-1 px-3.5 py-2 rounded-control bg-surface hover:bg-sable border border-line text-small font-display font-bold text-ink transition cursor-pointer"
+                  className="min-h-10 sm:min-h-11 inline-flex items-center gap-1 px-3 py-2 rounded-control bg-surface hover:bg-sable border border-line text-xs sm:text-small font-display font-bold text-ink transition cursor-pointer"
                 >
                   <ChevronLeft className="h-4 w-4" aria-hidden />
                   <span>Précédent</span>
@@ -309,7 +303,7 @@ export default function WelcomeSlides() {
                   onClick={() =>
                     setStep((prev) => Math.min(SLIDES.length - 1, prev + 1))
                   }
-                  className="min-h-11 inline-flex items-center gap-1.5 px-4 py-2 rounded-control bg-primary hover:bg-primary/90 text-white text-small font-display font-bold shadow-card transition cursor-pointer"
+                  className="min-h-10 sm:min-h-11 inline-flex items-center gap-1.5 px-4 py-2 rounded-control bg-primary hover:bg-primary/90 text-white text-xs sm:text-small font-display font-bold shadow-card transition cursor-pointer"
                 >
                   <span>Suivant</span>
                   <ChevronRight className="h-4 w-4" aria-hidden />
@@ -318,7 +312,7 @@ export default function WelcomeSlides() {
                 <button
                   type="button"
                   onClick={handleDismiss}
-                  className="min-h-11 inline-flex items-center gap-1.5 px-5 py-2 rounded-control bg-primary hover:bg-primary/90 text-white text-small font-display font-bold shadow-card transition cursor-pointer"
+                  className="min-h-10 sm:min-h-11 inline-flex items-center gap-1.5 px-4 py-2 rounded-control bg-primary hover:bg-primary/90 text-white text-xs sm:text-small font-display font-bold shadow-card transition cursor-pointer"
                 >
                   <span>Découvrir Tout près !</span>
                 </button>
