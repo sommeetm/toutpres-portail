@@ -4,6 +4,7 @@ import {
   CloudSun,
   Compass,
   MapPin,
+  Sparkles,
 } from "lucide-react";
 import WelcomeSlides from "@/components/WelcomeSlides";
 import { BRIQUES, type BriqueItem } from "@/data/briques";
@@ -46,6 +47,8 @@ const UNIVERS_STYLES: Record<
 const focusClass =
   "focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary";
 
+const BALADES_IDEA_HREF = "https://balades.toutpres.org/?generer-idee=1";
+
 function BriqueIcon({
   name,
   className,
@@ -66,17 +69,34 @@ function BriqueIcon({
 }
 
 export default function PortailHomePage() {
+  const briqueHrefs = new Set(
+    BRIQUES.map((b) => b.href.replace(/\/+$/, "").toLowerCase())
+  );
+
   const quickTiles = BRIQUES.flatMap((brique) =>
     brique.status === "active" && brique.tiles
       ? brique.tiles.filter((tile) => {
           const l = tile.label.trim().toLowerCase();
-          const h = tile.href.trim().toLowerCase();
-          return (
-            !l.includes("territoires") &&
-            !l.includes("voisins") &&
-            !h.includes("territoire") &&
-            !h.includes("voisin")
-          );
+          const h = tile.href.replace(/\/+$/, "").trim().toLowerCase();
+          if (
+            l.includes("territoires") ||
+            l.includes("voisins") ||
+            h.includes("territoire") ||
+            h.includes("voisin")
+          ) {
+            return false;
+          }
+          if (briqueHrefs.has(h)) {
+            return false;
+          }
+          if (
+            l.includes("bulletin somme") ||
+            l === "somme (80)" ||
+            l === "somme 80"
+          ) {
+            return false;
+          }
+          return true;
         })
       : []
   );
@@ -84,17 +104,6 @@ export default function PortailHomePage() {
   return (
     <div className="min-h-screen bg-sable text-ink">
       <WelcomeSlides />
-
-      <section className="border-b border-line bg-gradient-to-br from-primary via-somme-lagoon to-meteo text-white">
-        <div className="max-w-6xl mx-auto px-4 py-4 sm:py-6">
-          <h1 className="font-display text-xl sm:text-h1 font-extrabold tracking-tight text-white">
-            Des idées et repères au plus près de chez vous
-          </h1>
-          <p className="text-xs sm:text-body text-white/90 mt-1 max-w-2xl">
-            Sorties, balades, patrimoine, services de proximité et météo réunis dans une interface claire et vivante.
-          </p>
-        </div>
-      </section>
 
       <div className="max-w-6xl mx-auto px-4 pt-4 pb-10 space-y-4">
         <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
@@ -151,25 +160,31 @@ export default function PortailHomePage() {
           })}
         </div>
 
-        {quickTiles.length > 0 && (
-          <section className="rounded-card border border-line bg-surface p-3.5 sm:p-4 shadow-card">
-            <p className="text-[11px] font-display font-extrabold uppercase tracking-wider text-ink-soft mb-2.5">
-              Accès rapides
-            </p>
-            <div className="flex flex-wrap gap-2">
-              {quickTiles.map((tile, idx) => (
-                <a
-                  key={`${tile.href}-${idx}`}
-                  href={tile.href}
-                  className={`min-h-8 inline-flex items-center gap-1 px-3 py-1 rounded-full border border-line bg-sable text-xs font-display font-bold text-ink hover:border-primary hover:bg-primary-tint/50 transition ${focusClass}`}
-                >
-                  <span>{tile.label}</span>
-                  <ArrowUpRight className="w-3.5 h-3.5 shrink-0 text-primary" aria-hidden />
-                </a>
-              ))}
-            </div>
-          </section>
-        )}
+        <section className="rounded-card border border-line bg-surface p-3.5 sm:p-4 shadow-card">
+          <p className="text-[11px] font-display font-extrabold uppercase tracking-wider text-ink-soft mb-2.5">
+            Accès rapides
+          </p>
+          <div className="flex flex-wrap gap-2">
+            {quickTiles.map((tile, idx) => (
+              <a
+                key={`${tile.href}-${idx}`}
+                href={tile.href}
+                className={`min-h-8 inline-flex items-center gap-1 px-3 py-1 rounded-full border border-line bg-sable text-xs font-display font-bold text-ink hover:border-primary hover:bg-primary-tint/50 transition ${focusClass}`}
+              >
+                <span>{tile.label}</span>
+                <ArrowUpRight className="w-3.5 h-3.5 shrink-0 text-primary" aria-hidden />
+              </a>
+            ))}
+
+            <a
+              href={BALADES_IDEA_HREF}
+              className={`min-h-8 inline-flex items-center gap-1.5 px-3 py-1 rounded-full border border-balades/40 bg-balades-tint/60 text-xs font-display font-bold text-ink hover:border-balades hover:bg-balades-tint transition ${focusClass}`}
+            >
+              <Sparkles className="w-3.5 h-3.5 shrink-0 text-balades" aria-hidden />
+              <span>Générer une idée de balade</span>
+            </a>
+          </div>
+        </section>
       </div>
     </div>
   );
