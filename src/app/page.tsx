@@ -101,13 +101,14 @@ export default function PortailHomePage() {
       <section className="border-b border-line bg-gradient-to-br from-primary via-somme-lagoon to-meteo text-white">
         <div className="max-w-6xl mx-auto px-4 py-6 sm:py-8">
           <h1 className="font-display text-2xl sm:text-h1 font-extrabold tracking-tight text-white">
-            Bonjour ! Que cherchez-vous aujourd&apos;hui ?
+            Des idées et repères au plus près de chez vous
           </h1>
           <p className="text-sm sm:text-body text-white/90 mt-1.5 max-w-2xl">
             Sorties, balades, patrimoine, services de proximité et météo réunis dans une interface claire et vivante.
           </p>
         </div>
       </section>
+
 
       <div className="max-w-6xl mx-auto px-4 pt-6 pb-12 space-y-6">
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
