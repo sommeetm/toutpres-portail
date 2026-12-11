@@ -102,10 +102,10 @@ export default function PortailHomePage() {
   );
 
   return (
-    <div className="min-h-screen bg-sable text-ink">
+    <div className="bg-sable text-ink">
       <WelcomeSlides />
 
-      <div className="max-w-6xl mx-auto px-4 pt-4 pb-10 space-y-4">
+      <div className="max-w-6xl mx-auto px-4 pt-4 pb-4 space-y-4">
         <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
           {BRIQUES.map((brique) => {
             const style = UNIVERS_STYLES[brique.accentColor];
