@@ -101,12 +101,6 @@ export default function PortailHomePage() {
 
       {/* Bandeau solaire & littoral en tête d'accueil */}
       <section className="border-b border-line bg-gradient-to-br from-primary via-somme-lagoon to-meteo text-white">
-        <div className="max-w-6xl mx-auto px-4 py-7 sm:py-9">
-          <div className="inline-flex items-center gap-2 rounded-full bg-white/15 px-3.5 py-1 text-xs font-display font-bold tracking-wide text-amber-tint border border-white/20">
-            <Sparkles className="w-3.5 h-3.5 text-amber" aria-hidden />
-            <span>Solaire &amp; Littoral · Tout près !</span>
-          </div>
-
           <h1 className="font-display text-2xl sm:text-h1 font-extrabold tracking-tight text-white mt-3">
             Bonjour ! Que cherchez-vous aujourd&apos;hui ?
           </h1>
