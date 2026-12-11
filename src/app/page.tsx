@@ -4,7 +4,6 @@ import {
   CloudSun,
   Compass,
   MapPin,
-  Sparkles,
 } from "lucide-react";
 import WelcomeSlides from "@/components/WelcomeSlides";
 import { BRIQUES, type BriqueItem } from "@/data/briques";
@@ -99,9 +98,9 @@ export default function PortailHomePage() {
     <div className="min-h-screen bg-sable text-ink">
       <WelcomeSlides />
 
-      {/* Bandeau solaire & littoral en tête d'accueil */}
       <section className="border-b border-line bg-gradient-to-br from-primary via-somme-lagoon to-meteo text-white">
-          <h1 className="font-display text-2xl sm:text-h1 font-extrabold tracking-tight text-white mt-3">
+        <div className="max-w-6xl mx-auto px-4 py-6 sm:py-8">
+          <h1 className="font-display text-2xl sm:text-h1 font-extrabold tracking-tight text-white">
             Bonjour ! Que cherchez-vous aujourd&apos;hui ?
           </h1>
           <p className="text-sm sm:text-body text-white/90 mt-1.5 max-w-2xl">
@@ -127,7 +126,6 @@ export default function PortailHomePage() {
                 } ${!isActive ? "opacity-80" : ""}`}
               >
                 <div>
-                  {/* Liseré coloré franc en haut de carte */}
                   <div className={`h-1.5 w-full ${style.topBar}`} />
 
                   <div className="p-6 pb-0">
