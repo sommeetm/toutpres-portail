@@ -56,8 +56,9 @@ export default function RootLayout({ children }: { children: ReactNode }) {
           href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Nunito:wght@700;800&display=swap"
         />
       </head>
-      <body className="min-h-screen flex flex-col bg-sable pb-24 font-sans text-body text-ink antialiased">
+      <body className="flex flex-col bg-sable pb-20 font-sans text-body text-ink antialiased">
         <InstallTopBanner />
+
         <header className="bg-gradient-to-br from-primary via-somme-lagoon to-meteo text-white border-b border-primary/30 shadow-sm">
           <div className="max-w-6xl mx-auto px-4 py-4 sm:py-6">
             <div className="flex items-start sm:items-center gap-3.5 min-w-0">
@@ -88,24 +89,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
           <div className="h-1 w-full bg-gradient-to-r from-amber via-amber-tint to-somme-lagoon" />
         </header>
 
-        <main className="flex-1">{children}</main>
-
-        <footer className="bg-surface border-t border-line text-ink-soft py-8 px-4">
-          <div className="max-w-6xl mx-auto flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
-            <div>
-              <p className="font-display font-bold text-ink text-body">
-                Tout près ! dans la Somme{" "}
-                <span className="text-primary font-semibold">• toutpres.org</span>
-              </p>
-              <p className="text-small text-ink-soft mt-1">
-                Sorties, météo, services et balades dans la Somme, au même endroit.
-              </p>
-            </div>
-            <p className="text-small text-ink-soft">
-              © 2026 Tout près ! dans la Somme
-            </p>
-          </div>
-        </footer>
+        <main>{children}</main>
 
         <BottomNav active="accueil" />
       </body>
