@@ -31,7 +31,7 @@ export const metadata: Metadata = {
 };
 
 const focusClass =
-  "focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary";
+  "focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-amber";
 
 export default function RootLayout({ children }: { children: ReactNode }) {
   return (
@@ -59,35 +59,37 @@ export default function RootLayout({ children }: { children: ReactNode }) {
       <body className="min-h-screen flex flex-col bg-sable pb-24 font-sans text-body text-ink antialiased">
         <InstallTopBanner />
 
-        <header className="bg-gradient-to-b from-[#D4EEE7] to-sable border-b border-line">
-          <div className="max-w-6xl mx-auto px-4 py-6 sm:py-8">
+        <header className="bg-gradient-to-br from-primary via-somme-lagoon to-meteo text-white border-b border-primary/30 shadow-sm">
+          <div className="max-w-6xl mx-auto px-4 py-5 sm:py-7">
             <div className="flex items-center justify-between gap-3 flex-wrap">
               <div className="flex items-center gap-3.5">
                 <a
                   href="https://toutpres.org/"
-                  className={`min-h-11 min-w-11 shrink-0 flex items-center justify-center rounded-control ${focusClass}`}
+                  className={`min-h-11 min-w-11 shrink-0 flex items-center justify-center rounded-control bg-white/95 p-1 shadow-sm ${focusClass}`}
                   aria-label="Accueil Tout près ! dans la Somme"
                 >
                   <img
                     src="/logo-toutpres.svg"
                     alt="Tout près ! dans la Somme"
-                    className="w-11 h-11 object-contain"
+                    className="w-9 h-9 object-contain"
                   />
                 </a>
                 <div className="min-w-0">
                   <a
                     href="https://toutpres.org/"
-                    className={`inline-block font-display font-extrabold text-ink text-h2 leading-tight tracking-tight hover:text-primary transition rounded-control ${focusClass}`}
+                    className={`inline-block font-display font-extrabold text-white text-h2 leading-tight tracking-tight hover:text-amber-tint transition rounded-control ${focusClass}`}
                   >
                     Tout près ! dans la Somme
                   </a>
-                  <p className="text-small text-ink-soft">
-                    Territoire &amp; Vie pratique • Somme (80)
+                  <p className="text-small text-white/90 flex items-center gap-1.5">
+                    <span className="inline-block w-2 h-2 rounded-full bg-amber shrink-0" />
+                    <span>Territoire &amp; Vie pratique • Somme (80)</span>
                   </p>
                 </div>
               </div>
             </div>
           </div>
+          <div className="h-1 w-full bg-gradient-to-r from-amber via-amber-tint to-somme-lagoon" />
         </header>
 
         <main className="flex-1">{children}</main>
