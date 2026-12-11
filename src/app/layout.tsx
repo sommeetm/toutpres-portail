@@ -60,25 +60,28 @@ export default function RootLayout({ children }: { children: ReactNode }) {
         <InstallTopBanner />
         <header className="bg-gradient-to-br from-primary via-somme-lagoon to-meteo text-white border-b border-primary/30 shadow-sm">
           <div className="max-w-6xl mx-auto px-4 py-4 sm:py-6">
-            <div className="flex items-center justify-between gap-3">
-              <div className="flex items-center gap-3.5 min-w-0">
+            <div className="flex items-start sm:items-center gap-3.5 min-w-0">
+              <a
+                href="https://toutpres.org/"
+                className={`min-h-11 min-w-11 shrink-0 flex items-center justify-center rounded-full overflow-hidden mt-0.5 sm:mt-0 ${focusClass}`}
+                aria-label="Accueil Tout près ! dans la Somme"
+              >
+                <img
+                  src="/logo-toutpres.svg"
+                  alt="Tout près ! dans la Somme"
+                  className="w-11 h-11 rounded-full object-cover"
+                />
+              </a>
+              <div className="min-w-0">
                 <a
                   href="https://toutpres.org/"
-                  className={`min-h-11 min-w-11 shrink-0 flex items-center justify-center rounded-full overflow-hidden ${focusClass}`}
-                  aria-label="Accueil Tout près ! dans la Somme"
-                >
-                  <img
-                    src="/logo-toutpres.svg"
-                    alt="Tout près ! dans la Somme"
-                    className="w-11 h-11 rounded-full object-cover"
-                  />
-                </a>
-                <a
-                  href="https://toutpres.org/"
-                  className={`font-display font-extrabold text-white text-xl sm:text-2xl leading-none tracking-tight hover:text-amber-tint transition rounded-control py-1 ${focusClass}`}
+                  className={`inline-block font-display font-extrabold text-white text-xl sm:text-2xl leading-tight tracking-tight hover:text-amber-tint transition rounded-control ${focusClass}`}
                 >
                   Tout près ! dans la Somme
                 </a>
+                <p className="text-xs sm:text-small text-white/90 mt-1">
+                  Sorties, balades, patrimoine, services de proximité et météo réunis dans une interface claire et vivante.
+                </p>
               </div>
             </div>
           </div>
