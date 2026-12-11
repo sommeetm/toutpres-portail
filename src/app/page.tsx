@@ -5,6 +5,7 @@ import {
   Compass,
   MapPin,
 } from "lucide-react";
+import WelcomeSlides from "@/components/WelcomeSlides";
 import { BRIQUES, type BriqueItem } from "@/data/briques";
 
 const UNIVERS_STYLES: Record<
@@ -90,6 +91,8 @@ function BriqueIcon({
 export default function PortailHomePage() {
   return (
     <div className="bg-sable text-ink">
+      <WelcomeSlides />
+
       <div className="max-w-6xl mx-auto px-4 pt-8 pb-10 space-y-6">
         <div className="space-y-1.5">
           <h1 className="font-display text-h1 font-extrabold tracking-tight text-ink">
