@@ -64,16 +64,17 @@ export default function RootLayout({ children }: { children: ReactNode }) {
             <div className="flex items-center justify-between gap-3 flex-wrap">
               <div className="flex items-center gap-3.5">
                 <a
-                  href="https://toutpres.org/"
-                  className={`min-h-11 min-w-11 shrink-0 flex items-center justify-center rounded-control bg-white/95 p-1 shadow-sm ${focusClass}`}
-                  aria-label="Accueil Tout près ! dans la Somme"
-                >
-                  <img
-                    src="/logo-toutpres.svg"
-                    alt="Tout près ! dans la Somme"
-                    className="w-9 h-9 object-contain"
-                  />
-                </a>
+  href="https://toutpres.org/"
+  className={`min-h-11 min-w-11 shrink-0 flex items-center justify-center rounded-full overflow-hidden ${focusClass}`}
+  aria-label="Accueil Tout près ! dans la Somme"
+>
+  <img
+    src="/logo-toutpres.svg"
+    alt="Tout près ! dans la Somme"
+    className="w-11 h-11 rounded-full object-cover"
+  />
+</a>
+
                 <div className="min-w-0">
                   <a
                     href="https://toutpres.org/"
