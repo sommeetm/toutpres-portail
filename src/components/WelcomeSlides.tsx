@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState, type TouchEvent } from "react";
 import {
   Bike,
   Calendar,
@@ -15,6 +15,7 @@ import {
 } from "lucide-react";
 
 const STORAGE_KEY = "toutpres_hide_intro";
+const SWIPE_THRESHOLD_PX = 50;
 
 type HighlightIcon =
   | "compass"
@@ -51,13 +52,15 @@ const SLIDES: SlideItem[] = [
     highlights: [
       {
         label: "Ancrage local & évolutif",
-        detail: "Des infos utiles au plus près du terrain, avec une base appelée à s'élargir.",
+        detail:
+          "Des infos utiles au plus près du terrain, avec une base appelée à s'élargir.",
         icon: "map",
         iconBg: "bg-territoire-tint text-territoire",
       },
       {
         label: "4 univers au même endroit",
-        detail: "Naviguez facilement d'une brique à l'autre, sur mobile comme sur ordinateur.",
+        detail:
+          "Naviguez facilement d'une brique à l'autre, sur mobile comme sur ordinateur.",
         icon: "compass",
         iconBg: "bg-primary-tint text-primary",
       },
@@ -74,13 +77,15 @@ const SLIDES: SlideItem[] = [
     highlights: [
       {
         label: "Agenda & balades sur mesure",
-        detail: "Événements datés, lieux à explorer et générateur de boucles à pied ou à vélo.",
+        detail:
+          "Événements datés, lieux à explorer et générateur de boucles à pied ou à vélo.",
         icon: "footprints",
         iconBg: "bg-balades-tint text-balades",
       },
       {
         label: "Carte, GPX & itinéraires",
-        detail: "Visualisez les parcours sur la carte et ouvrez le guidage en un clic.",
+        detail:
+          "Visualisez les parcours sur la carte et ouvrez le guidage en un clic.",
         icon: "bike",
         iconBg: "bg-amber-tint text-amber-ink",
       },
@@ -97,13 +102,15 @@ const SLIDES: SlideItem[] = [
     highlights: [
       {
         label: "Services de proximité",
-        detail: "Retrouvez rapidement les infos et ressources utiles près de chez vous.",
+        detail:
+          "Retrouvez rapidement les infos et ressources utiles près de chez vous.",
         icon: "calendar",
         iconBg: "bg-agenda-tint text-agenda",
       },
       {
         label: "Météo locale",
-        detail: "Anticipez les conditions du jour avant de partir en balade ou en sortie.",
+        detail:
+          "Anticipez les conditions du jour avant de partir en balade ou en sortie.",
         icon: "cloud",
         iconBg: "bg-meteo-tint text-meteo",
       },
@@ -132,6 +139,7 @@ export default function WelcomeSlides() {
   const [visible, setVisible] = useState(false);
   const [step, setStep] = useState(0);
   const [dontShowAgain, setDontShowAgain] = useState(false);
+  const touchStartRef = useRef<{ x: number; y: number } | null>(null);
 
   useEffect(() => {
     try {
@@ -155,6 +163,35 @@ export default function WelcomeSlides() {
     setVisible(false);
   }
 
+  function handleTouchStart(e: TouchEvent<HTMLDivElement>) {
+    const touch = e.touches[0];
+    if (!touch) return;
+    touchStartRef.current = { x: touch.clientX, y: touch.clientY };
+  }
+
+  function handleTouchEnd(e: TouchEvent<HTMLDivElement>) {
+    const start = touchStartRef.current;
+    touchStartRef.current = null;
+    const touch = e.changedTouches[0];
+    if (!start || !touch) return;
+
+    const deltaX = touch.clientX - start.x;
+    const deltaY = touch.clientY - start.y;
+
+    if (
+      Math.abs(deltaX) < SWIPE_THRESHOLD_PX ||
+      Math.abs(deltaX) <= Math.abs(deltaY) * 1.2
+    ) {
+      return;
+    }
+
+    if (deltaX < 0) {
+      setStep((prev) => Math.min(SLIDES.length - 1, prev + 1));
+    } else {
+      setStep((prev) => Math.max(0, prev - 1));
+    }
+  }
+
   if (!visible) return null;
 
   const current = SLIDES[step];
@@ -167,7 +204,11 @@ export default function WelcomeSlides() {
       aria-labelledby="welcome-slide-title"
       className="fixed inset-0 z-50 flex items-center justify-center bg-ink/50 p-3 pb-20 sm:p-4 sm:pb-4 backdrop-blur-[2px]"
     >
-      <div className="w-full max-w-xl max-h-[calc(100dvh-6rem)] sm:max-h-[90dvh] flex flex-col rounded-card border border-line bg-surface shadow-card overflow-hidden">
+      <div
+        onTouchStart={handleTouchStart}
+        onTouchEnd={handleTouchEnd}
+        className="w-full max-w-xl max-h-[calc(100dvh-6rem)] sm:max-h-[90dvh] flex flex-col rounded-card border border-line bg-surface shadow-card overflow-hidden touch-pan-y select-none sm:select-auto"
+      >
         {/* En-tête charté selon l'univers de la slide */}
         <div
           className={`flex items-center justify-between gap-2.5 border-b border-line px-4 py-3 sm:px-5 sm:py-4 shrink-0 transition-colors ${current.headerTint}`}
