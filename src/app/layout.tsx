@@ -58,35 +58,27 @@ export default function RootLayout({ children }: { children: ReactNode }) {
       </head>
       <body className="min-h-screen flex flex-col bg-sable pb-24 font-sans text-body text-ink antialiased">
         <InstallTopBanner />
-
         <header className="bg-gradient-to-br from-primary via-somme-lagoon to-meteo text-white border-b border-primary/30 shadow-sm">
-          <div className="max-w-6xl mx-auto px-4 py-5 sm:py-7">
-            <div className="flex items-center justify-between gap-3 flex-wrap">
-              <div className="flex items-center gap-3.5">
+          <div className="max-w-6xl mx-auto px-4 py-4 sm:py-6">
+            <div className="flex items-center justify-between gap-3">
+              <div className="flex items-center gap-3.5 min-w-0">
                 <a
-  href="https://toutpres.org/"
-  className={`min-h-11 min-w-11 shrink-0 flex items-center justify-center rounded-full overflow-hidden ${focusClass}`}
-  aria-label="Accueil Tout près ! dans la Somme"
->
-  <img
-    src="/logo-toutpres.svg"
-    alt="Tout près ! dans la Somme"
-    className="w-11 h-11 rounded-full object-cover"
-  />
-</a>
-
-                <div className="min-w-0">
-                  <a
-                    href="https://toutpres.org/"
-                    className={`inline-block font-display font-extrabold text-white text-h2 leading-tight tracking-tight hover:text-amber-tint transition rounded-control ${focusClass}`}
-                  >
-                    Tout près ! dans la Somme
-                  </a>
-                  <p className="text-small text-white/90 flex items-center gap-1.5">
-                    <span className="inline-block w-2 h-2 rounded-full bg-amber shrink-0" />
-                    <span>Territoire &amp; Vie pratique • Somme (80)</span>
-                  </p>
-                </div>
+                  href="https://toutpres.org/"
+                  className={`min-h-11 min-w-11 shrink-0 flex items-center justify-center rounded-full overflow-hidden ${focusClass}`}
+                  aria-label="Accueil Tout près ! dans la Somme"
+                >
+                  <img
+                    src="/logo-toutpres.svg"
+                    alt="Tout près ! dans la Somme"
+                    className="w-11 h-11 rounded-full object-cover"
+                  />
+                </a>
+                <a
+                  href="https://toutpres.org/"
+                  className={`font-display font-extrabold text-white text-xl sm:text-2xl leading-none tracking-tight hover:text-amber-tint transition rounded-control py-1 ${focusClass}`}
+                >
+                  Tout près ! dans la Somme
+                </a>
               </div>
             </div>
           </div>
