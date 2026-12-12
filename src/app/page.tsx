@@ -14,32 +14,27 @@ const UNIVERS_STYLES: Record<
   {
     card: string;
     iconBox: string;
-    badge: string;
     ctaButton: string;
   }
 > = {
   sea: {
     card: "bg-agenda-tint/70 border-amber/50 hover:border-amber",
     iconBox: "bg-amber text-white border-amber-ink/15",
-    badge: "bg-surface/90 text-amber-ink border-amber/40",
     ctaButton: "bg-amber text-white hover:brightness-95",
   },
   lagoon: {
     card: "bg-meteo-tint/75 border-meteo/40 hover:border-meteo",
     iconBox: "bg-meteo text-white border-meteo/20",
-    badge: "bg-surface/90 text-meteo border-meteo/35",
     ctaButton: "bg-meteo text-white hover:brightness-95",
   },
   marsh: {
     card: "bg-territoire-tint/75 border-territoire/40 hover:border-territoire",
     iconBox: "bg-territoire text-white border-territoire/20",
-    badge: "bg-surface/90 text-territoire border-territoire/35",
     ctaButton: "bg-territoire text-white hover:brightness-95",
   },
   amber: {
     card: "bg-balades-tint/75 border-balades/40 hover:border-balades",
     iconBox: "bg-balades text-white border-balades/20",
-    badge: "bg-surface/90 text-balades border-balades/35",
     ctaButton: "bg-balades text-white hover:brightness-95",
   },
 };
@@ -105,7 +100,7 @@ export default function PortailHomePage() {
     <div className="bg-sable text-ink">
       <WelcomeSlides />
 
-      <div className="max-w-6xl mx-auto px-4 pt-4 pb-4 space-y-4">
+      <div className="max-w-6xl mx-auto px-4 pt-3.5 pb-4 space-y-3.5">
         <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
           {BRIQUES.map((brique) => {
             const style = UNIVERS_STYLES[brique.accentColor];
@@ -119,28 +114,18 @@ export default function PortailHomePage() {
                 } ${!isActive ? "opacity-75" : ""}`}
               >
                 <div>
-                  <div className="flex items-center justify-between gap-2">
-                    <div
-                      className={`w-10 h-10 rounded-control border flex items-center justify-center shrink-0 shadow-xs ${style.iconBox}`}
-                    >
-                      <BriqueIcon name={brique.iconName} className="w-5 h-5" />
-                    </div>
+                  <div
+                    className={`w-10 h-10 rounded-control border flex items-center justify-center shrink-0 shadow-xs ${style.iconBox}`}
+                  >
+                    <BriqueIcon name={brique.iconName} className="w-5 h-5" />
                   </div>
 
-                  <h2 className="font-display text-[15px] sm:text-[17px] leading-snug font-extrabold text-ink mt-3">
+                  <h2 className="font-display text-[15px] sm:text-[17px] leading-snug font-extrabold text-ink mt-2.5">
                     {brique.title}
                   </h2>
-
-                  <div className="mt-1.5">
-                    <span
-                      className={`inline-block px-2 py-0.5 rounded-full text-[11px] font-display font-bold border ${style.badge}`}
-                    >
-                      {isActive ? brique.badge || "Disponible" : "Bientôt"}
-                    </span>
-                  </div>
                 </div>
 
-                <div className="mt-3.5">
+                <div className="mt-3">
                   {isActive ? (
                     <a
                       href={brique.href}
