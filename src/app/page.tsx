@@ -100,8 +100,8 @@ export default function PortailHomePage() {
     <div className="bg-sable text-ink">
       <WelcomeSlides />
 
-      <div className="max-w-6xl mx-auto px-4 pt-3.5 pb-4 space-y-3.5">
-        <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
+      <div className="max-w-7xl lg:max-w-[1440px] mx-auto px-4 lg:px-8 pt-3.5 pb-4 lg:py-6 space-y-3.5 lg:space-y-6">
+        <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4 lg:gap-6">
           {BRIQUES.map((brique) => {
             const style = UNIVERS_STYLES[brique.accentColor];
             const isActive = brique.status === "active";
@@ -109,33 +109,36 @@ export default function PortailHomePage() {
             return (
               <article
                 key={brique.id}
-                className={`rounded-card border p-3.5 sm:p-5 shadow-card flex flex-col justify-between transition ${
+                className={`rounded-card border p-3.5 sm:p-5 lg:p-6 shadow-card flex flex-col justify-between transition ${
                   style.card
                 } ${!isActive ? "opacity-75" : ""}`}
               >
                 <div>
                   <div
-                    className={`w-10 h-10 rounded-control border flex items-center justify-center shrink-0 shadow-xs ${style.iconBox}`}
+                    className={`w-10 h-10 lg:w-12 lg:h-12 rounded-control border flex items-center justify-center shrink-0 shadow-xs ${style.iconBox}`}
                   >
-                    <BriqueIcon name={brique.iconName} className="w-5 h-5" />
+                    <BriqueIcon
+                      name={brique.iconName}
+                      className="w-5 h-5 lg:w-6 lg:h-6"
+                    />
                   </div>
 
-                  <h2 className="font-display text-[15px] sm:text-[17px] leading-snug font-extrabold text-ink mt-2.5">
+                  <h2 className="font-display text-[15px] sm:text-[17px] lg:text-[19px] leading-snug font-extrabold text-ink mt-2.5 lg:mt-4">
                     {brique.title}
                   </h2>
                 </div>
 
-                <div className="mt-3">
+                <div className="mt-3 lg:mt-5">
                   {isActive ? (
                     <a
                       href={brique.href}
-                      className={`w-full min-h-9 inline-flex items-center justify-center gap-1 px-3 py-1.5 rounded-control text-xs font-display font-extrabold shadow-xs transition ${style.ctaButton} ${focusClass}`}
+                      className={`w-full min-h-9 lg:min-h-11 inline-flex items-center justify-center gap-1.5 px-3 lg:px-4 py-1.5 lg:py-2.5 rounded-control text-xs lg:text-sm font-display font-extrabold shadow-xs transition ${style.ctaButton} ${focusClass}`}
                     >
                       <span>Ouvrir</span>
-                      <ArrowUpRight className="w-3.5 h-3.5 shrink-0" aria-hidden />
+                      <ArrowUpRight className="w-3.5 h-3.5 lg:w-4 lg:h-4 shrink-0" aria-hidden />
                     </a>
                   ) : (
-                    <span className="block text-center text-xs font-display font-bold text-ink-soft py-1.5">
+                    <span className="block text-center text-xs lg:text-sm font-display font-bold text-ink-soft py-1.5 lg:py-2.5">
                       Bientôt disponible
                     </span>
                   )}
@@ -145,27 +148,27 @@ export default function PortailHomePage() {
           })}
         </div>
 
-        <section className="rounded-card border border-line bg-surface p-3.5 sm:p-4 shadow-card">
-          <p className="text-[11px] font-display font-extrabold uppercase tracking-wider text-ink-soft mb-2.5">
+        <section className="rounded-card border border-line bg-surface p-3.5 sm:p-4 lg:p-5 shadow-card">
+          <p className="text-[11px] lg:text-xs font-display font-extrabold uppercase tracking-wider text-ink-soft mb-2.5 lg:mb-3.5">
             Accès rapides
           </p>
-          <div className="flex flex-wrap gap-2">
+          <div className="flex flex-wrap gap-2 lg:gap-3">
             {quickTiles.map((tile, idx) => (
               <a
                 key={`${tile.href}-${idx}`}
                 href={tile.href}
-                className={`min-h-8 inline-flex items-center gap-1 px-3 py-1 rounded-full border border-line bg-sable text-xs font-display font-bold text-ink hover:border-primary hover:bg-primary-tint/50 transition ${focusClass}`}
+                className={`min-h-8 lg:min-h-10 inline-flex items-center gap-1.5 px-3 lg:px-4 py-1 lg:py-2 rounded-full border border-line bg-sable text-xs lg:text-sm font-display font-bold text-ink hover:border-primary hover:bg-primary-tint/50 transition ${focusClass}`}
               >
                 <span>{tile.label}</span>
-                <ArrowUpRight className="w-3.5 h-3.5 shrink-0 text-primary" aria-hidden />
+                <ArrowUpRight className="w-3.5 h-3.5 lg:w-4 lg:h-4 shrink-0 text-primary" aria-hidden />
               </a>
             ))}
 
             <a
               href={BALADES_IDEA_HREF}
-              className={`min-h-8 inline-flex items-center gap-1.5 px-3 py-1 rounded-full border border-balades/40 bg-balades-tint/60 text-xs font-display font-bold text-ink hover:border-balades hover:bg-balades-tint transition ${focusClass}`}
+              className={`min-h-8 lg:min-h-10 inline-flex items-center gap-1.5 px-3 lg:px-4 py-1 lg:py-2 rounded-full border border-balades/40 bg-balades-tint/60 text-xs lg:text-sm font-display font-bold text-ink hover:border-balades hover:bg-balades-tint transition ${focusClass}`}
             >
-              <Sparkles className="w-3.5 h-3.5 shrink-0 text-balades" aria-hidden />
+              <Sparkles className="w-3.5 h-3.5 lg:w-4 lg:h-4 shrink-0 text-balades" aria-hidden />
               <span>Générer une idée de balade</span>
             </a>
           </div>
