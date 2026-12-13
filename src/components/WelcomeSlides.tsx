@@ -15,6 +15,7 @@ import {
 } from "lucide-react";
 
 const STORAGE_KEY = "toutpres_hide_intro";
+const OPEN_INTRO_EVENT = "toutpres:open-intro";
 const SWIPE_THRESHOLD_PX = 50;
 
 const focusClass =
@@ -157,6 +158,17 @@ export default function WelcomeSlides() {
     } catch {
       setVisible(true);
     }
+  }, []);
+
+  useEffect(() => {
+    function handleOpenIntro() {
+      setStep(0);
+      setDontShowAgain(false);
+      setVisible(true);
+    }
+
+    window.addEventListener(OPEN_INTRO_EVENT, handleOpenIntro);
+    return () => window.removeEventListener(OPEN_INTRO_EVENT, handleOpenIntro);
   }, []);
 
   function handleDismiss() {
