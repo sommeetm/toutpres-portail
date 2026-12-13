@@ -23,16 +23,27 @@ interface AppHeaderProps {
 }
 
 const NOTIF_SEEN_KEY = "toutpres_notif_seen_v1";
+const OPEN_INTRO_EVENT = "toutpres:open-intro";
 
 const focusClass =
   "focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-amber";
 
 const QUICK_NOTIFS = [
   {
+    id: "intro-slides",
+    title: "Découvrir Tout près ! en slides",
+    detail: "Revoir la présentation des univers, balades, agenda, services et météo.",
+    href: "https://toutpres.org/?intro=1",
+    isIntroAction: true,
+    badge: "Présentation",
+    badgeStyle: "bg-primary-tint text-primary border-primary/25",
+  },
+  {
     id: "weekend",
     title: "Sorties de ce week-end dans la Somme",
     detail: "Réderies, marchés, concerts et visites à proximité.",
     href: "https://sortirdanslasomme.toutpres.org/",
+    isIntroAction: false,
     badge: "Agenda",
     badgeStyle: "bg-agenda-tint text-agenda border-amber/40",
   },
@@ -41,6 +52,7 @@ const QUICK_NOTIFS = [
     title: "Point météo & conditions locales",
     detail: "Vérifiez le temps et le vent avant de partir en balade.",
     href: "https://toutpres.org/meteo",
+    isIntroAction: false,
     badge: "Météo",
     badgeStyle: "bg-meteo-tint text-meteo border-meteo/30",
   },
@@ -49,6 +61,7 @@ const QUICK_NOTIFS = [
     title: "Nouvelle idée de balade ou patrimoine",
     detail: "Générez un parcours ou un lieu à découvrir en un clic.",
     href: "https://balades.toutpres.org/?generer-idee=1",
+    isIntroAction: false,
     badge: "Balades",
     badgeStyle: "bg-balades-tint text-balades border-balades/30",
   },
@@ -101,6 +114,18 @@ export default function AppHeader({
   function handleOpenSearch() {
     setNotifOpen(false);
     setSearchOpen(true);
+  }
+
+  function handleTriggerIntro(href: string) {
+    setNotifOpen(false);
+    const isPortalRoot =
+      window.location.hostname === "toutpres.org" &&
+      (window.location.pathname === "/" || window.location.pathname === "");
+    if (isPortalRoot) {
+      window.dispatchEvent(new CustomEvent(OPEN_INTRO_EVENT));
+      return;
+    }
+    window.location.href = href;
   }
 
   function handleSearchSubmit(e: FormEvent) {
@@ -232,28 +257,54 @@ export default function AppHeader({
             <ul className="space-y-2.5">
               {QUICK_NOTIFS.map((item) => (
                 <li key={item.id}>
-                  <a
-                    href={item.href}
-                    className={`flex items-start justify-between gap-3 rounded-control border border-line bg-sable p-3 hover:border-primary hover:bg-primary-tint/30 transition ${focusClass}`}
-                  >
-                    <div className="min-w-0 space-y-1">
-                      <span
-                        className={`inline-block rounded-full border px-2.5 py-0.5 text-[11px] font-display font-bold ${item.badgeStyle}`}
-                      >
-                        {item.badge}
-                      </span>
-                      <p className="text-small font-display font-bold text-ink">
-                        {item.title}
-                      </p>
-                      <p className="text-xs text-ink-soft leading-snug">
-                        {item.detail}
-                      </p>
-                    </div>
-                    <ArrowUpRight
-                      className="w-4 h-4 text-primary shrink-0 mt-1"
-                      aria-hidden
-                    />
-                  </a>
+                  {item.isIntroAction ? (
+                    <button
+                      type="button"
+                      onClick={() => handleTriggerIntro(item.href)}
+                      className={`w-full text-left flex items-start justify-between gap-3 rounded-control border border-line bg-sable p-3 hover:border-primary hover:bg-primary-tint/30 transition cursor-pointer ${focusClass}`}
+                    >
+                      <div className="min-w-0 space-y-1">
+                        <span
+                          className={`inline-block rounded-full border px-2.5 py-0.5 text-[11px] font-display font-bold ${item.badgeStyle}`}
+                        >
+                          {item.badge}
+                        </span>
+                        <p className="text-small font-display font-bold text-ink">
+                          {item.title}
+                        </p>
+                        <p className="text-xs text-ink-soft leading-snug">
+                          {item.detail}
+                        </p>
+                      </div>
+                      <ArrowUpRight
+                        className="w-4 h-4 text-primary shrink-0 mt-1"
+                        aria-hidden
+                      />
+                    </button>
+                  ) : (
+                    <a
+                      href={item.href}
+                      className={`flex items-start justify-between gap-3 rounded-control border border-line bg-sable p-3 hover:border-primary hover:bg-primary-tint/30 transition ${focusClass}`}
+                    >
+                      <div className="min-w-0 space-y-1">
+                        <span
+                          className={`inline-block rounded-full border px-2.5 py-0.5 text-[11px] font-display font-bold ${item.badgeStyle}`}
+                        >
+                          {item.badge}
+                        </span>
+                        <p className="text-small font-display font-bold text-ink">
+                          {item.title}
+                        </p>
+                        <p className="text-xs text-ink-soft leading-snug">
+                          {item.detail}
+                        </p>
+                      </div>
+                      <ArrowUpRight
+                        className="w-4 h-4 text-primary shrink-0 mt-1"
+                        aria-hidden
+                      />
+                    </a>
+                  )}
                 </li>
               ))}
             </ul>
