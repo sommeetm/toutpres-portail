@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import type { CSSProperties, ReactNode } from "react";
 import "./globals.css";
+import AppHeader from "@/components/AppHeader";
 import BottomNav from "@/components/BottomNav";
 import { InstallTopBanner } from "@/components/InstallTopBanner";
 
@@ -30,9 +31,6 @@ export const metadata: Metadata = {
   },
 };
 
-const focusClass =
-  "focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-amber";
-
 export default function RootLayout({ children }: { children: ReactNode }) {
   return (
     <html
@@ -59,35 +57,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
       <body className="flex flex-col bg-sable pb-20 font-sans text-body text-ink antialiased">
         <InstallTopBanner />
 
-        <header className="bg-gradient-to-br from-primary via-somme-lagoon to-meteo text-white border-b border-primary/30 shadow-sm">
-          <div className="max-w-6xl mx-auto px-4 py-4 sm:py-6">
-            <div className="flex items-start sm:items-center gap-3.5 min-w-0">
-              <a
-                href="https://toutpres.org/"
-                className={`min-h-11 min-w-11 shrink-0 flex items-center justify-center rounded-full overflow-hidden mt-0.5 sm:mt-0 ${focusClass}`}
-                aria-label="Accueil Tout près ! dans la Somme"
-              >
-                <img
-                  src="/logo-toutpres.svg"
-                  alt="Tout près ! dans la Somme"
-                  className="w-11 h-11 rounded-full object-cover"
-                />
-              </a>
-              <div className="min-w-0">
-                <a
-                  href="https://toutpres.org/"
-                  className={`inline-block font-display font-extrabold text-white text-xl sm:text-2xl leading-tight tracking-tight hover:text-amber-tint transition rounded-control ${focusClass}`}
-                >
-                  Tout près ! dans la Somme
-                </a>
-                <p className="text-xs sm:text-small text-white/90 mt-1">
-                  Sorties, balades, patrimoine, services de proximité et météo réunis dans une interface claire et vivante.
-                </p>
-              </div>
-            </div>
-          </div>
-          <div className="h-1 w-full bg-gradient-to-r from-amber via-amber-tint to-somme-lagoon" />
-        </header>
+        <AppHeader active="accueil" />
 
         <main>{children}</main>
 
