@@ -17,6 +17,9 @@ import {
 const STORAGE_KEY = "toutpres_hide_intro";
 const SWIPE_THRESHOLD_PX = 50;
 
+const focusClass =
+  "focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-amber";
+
 type HighlightIcon =
   | "compass"
   | "footprints"
@@ -28,8 +31,7 @@ type HighlightIcon =
 interface SlideItem {
   id: number;
   badge: string;
-  accentBar: string;
-  headerTint: string;
+  headerBg: string;
   badgeStyle: string;
   dotActive: string;
   title: string;
@@ -38,7 +40,7 @@ interface SlideItem {
     label: string;
     detail: string;
     icon: HighlightIcon;
-    iconBg: string;
+    iconBox: string;
   }[];
 }
 
@@ -46,8 +48,7 @@ const SLIDES: SlideItem[] = [
   {
     id: 1,
     badge: "Bienvenue sur toutpres.org",
-    accentBar: "bg-primary",
-    headerTint: "bg-primary-tint/70",
+    headerBg: "bg-primary-tint/80 border-primary/20",
     badgeStyle: "bg-surface text-primary border-primary/25",
     dotActive: "bg-primary",
     title: "Tout près de chez vous",
@@ -59,22 +60,21 @@ const SLIDES: SlideItem[] = [
         detail:
           "Des infos utiles au plus près du terrain, avec une base appelée à s'élargir.",
         icon: "map",
-        iconBg: "bg-territoire-tint text-territoire border-territoire/25",
+        iconBox: "bg-territoire text-white border-territoire/20",
       },
       {
         label: "4 univers au même endroit",
         detail:
           "Naviguez facilement d'une brique à l'autre, sur mobile comme sur ordinateur.",
         icon: "compass",
-        iconBg: "bg-primary-tint text-primary border-primary/25",
+        iconBox: "bg-primary text-white border-primary/20",
       },
     ],
   },
   {
     id: 2,
     badge: "Sortir & Balades",
-    accentBar: "bg-balades",
-    headerTint: "bg-balades-tint/70",
+    headerBg: "bg-balades-tint/80 border-balades/25",
     badgeStyle: "bg-surface text-balades border-balades/30",
     dotActive: "bg-balades",
     title: "Des idées de sorties, à pied ou à vélo",
@@ -86,22 +86,21 @@ const SLIDES: SlideItem[] = [
         detail:
           "Événements datés, lieux à explorer et générateur de boucles à pied ou à vélo.",
         icon: "footprints",
-        iconBg: "bg-balades-tint text-balades border-balades/25",
+        iconBox: "bg-balades text-white border-balades/20",
       },
       {
         label: "Carte, GPX & itinéraires",
         detail:
           "Visualisez les parcours sur la carte et ouvrez le guidage en un clic.",
         icon: "bike",
-        iconBg: "bg-amber-tint text-amber-ink border-amber/35",
+        iconBox: "bg-amber text-white border-amber-ink/15",
       },
     ],
   },
   {
     id: 3,
     badge: "Services & Météo",
-    accentBar: "bg-meteo",
-    headerTint: "bg-meteo-tint/70",
+    headerBg: "bg-meteo-tint/80 border-meteo/25",
     badgeStyle: "bg-surface text-meteo border-meteo/30",
     dotActive: "bg-meteo",
     title: "Pratique pour organiser votre journée",
@@ -113,14 +112,14 @@ const SLIDES: SlideItem[] = [
         detail:
           "Retrouvez rapidement les infos et ressources utiles près de chez vous.",
         icon: "calendar",
-        iconBg: "bg-agenda-tint text-agenda border-agenda/25",
+        iconBox: "bg-agenda text-white border-amber-ink/15",
       },
       {
         label: "Météo locale",
         detail:
           "Anticipez les conditions du jour avant de partir en balade ou en sortie.",
         icon: "cloud",
-        iconBg: "bg-meteo-tint text-meteo border-meteo/25",
+        iconBox: "bg-meteo text-white border-meteo/20",
       },
     ],
   },
@@ -225,22 +224,15 @@ export default function WelcomeSlides() {
       role="dialog"
       aria-modal="true"
       aria-labelledby="welcome-slide-title"
-      className="fixed inset-0 z-50 flex items-center justify-center bg-ink/55 p-3 pb-20 sm:p-4 sm:pb-4 backdrop-blur-[2px]"
+      className="fixed inset-0 z-50 flex items-center justify-center bg-ink/50 p-3 pb-20 sm:p-4 sm:pb-4 backdrop-blur-[2px]"
     >
       <div
         onTouchStart={handleTouchStart}
         onTouchEnd={handleTouchEnd}
         className="w-full max-w-xl max-h-[calc(100dvh-6rem)] sm:max-h-[90dvh] flex flex-col rounded-card border border-line bg-surface shadow-card overflow-hidden touch-pan-y select-none sm:select-auto"
       >
-        {/* Filet charté supérieur */}
         <div
-          className={`h-1.5 w-full shrink-0 transition-colors ${current.accentBar}`}
-          aria-hidden
-        />
-
-        {/* En-tête charté selon l'univers de la slide */}
-        <div
-          className={`flex items-center justify-between gap-2.5 border-b border-line px-4 py-3 sm:px-5 sm:py-4 shrink-0 transition-colors ${current.headerTint}`}
+          className={`flex items-center justify-between gap-2.5 border-b px-4 py-3 sm:px-5 sm:py-4 shrink-0 transition-colors ${current.headerBg}`}
         >
           <div className="flex items-center gap-2.5 min-w-0">
             <img
@@ -249,7 +241,7 @@ export default function WelcomeSlides() {
               className="h-9 w-9 rounded-full bg-surface p-0.5 border border-line object-contain shrink-0"
             />
             <span
-              className={`inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-xs font-display font-bold border truncate ${current.badgeStyle}`}
+              className={`inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-xs font-display font-extrabold border truncate ${current.badgeStyle}`}
             >
               <Sparkles className="h-3.5 w-3.5 shrink-0" aria-hidden />
               <span>{current.badge}</span>
@@ -260,13 +252,12 @@ export default function WelcomeSlides() {
             type="button"
             onClick={handleDismiss}
             aria-label="Ignorer la présentation"
-            className="min-h-11 min-w-11 inline-flex items-center justify-center rounded-control bg-surface border border-line text-ink hover:bg-sable transition cursor-pointer shrink-0"
+            className={`min-h-11 min-w-11 inline-flex items-center justify-center rounded-control bg-surface border border-line text-ink hover:bg-sable transition cursor-pointer shrink-0 ${focusClass}`}
           >
             <X className="h-4 w-4" aria-hidden />
           </button>
         </div>
 
-        {/* Contenu scrollable si besoin sur très petit écran */}
         <div className="p-4 sm:p-6 space-y-4 sm:space-y-5 overflow-y-auto">
           <div className="space-y-1.5">
             <h2
@@ -287,7 +278,7 @@ export default function WelcomeSlides() {
                 className="flex items-start gap-3 rounded-control border border-line bg-sable p-3"
               >
                 <div
-                  className={`mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-full border ${item.iconBg}`}
+                  className={`mt-0.5 flex h-9 w-9 shrink-0 items-center justify-center rounded-control border shadow-xs ${item.iconBox}`}
                 >
                   <SlideIcon name={item.icon} />
                 </div>
@@ -303,7 +294,6 @@ export default function WelcomeSlides() {
             ))}
           </ul>
 
-          {/* Progression */}
           <div className="flex items-center justify-between gap-3 pt-0.5">
             <span className="text-xs font-display font-bold text-ink-soft">
               Étape {step + 1} sur {SLIDES.length}
@@ -322,7 +312,7 @@ export default function WelcomeSlides() {
                   aria-selected={idx === step}
                   aria-label={`Aller à la slide ${idx + 1}`}
                   onClick={() => setStep(idx)}
-                  className={`h-2.5 rounded-full transition-all cursor-pointer ${
+                  className={`h-2.5 rounded-full transition-all cursor-pointer ${focusClass} ${
                     idx === step
                       ? `w-7 ${current.dotActive}`
                       : "w-2.5 bg-line hover:bg-ink-soft/40"
@@ -332,7 +322,6 @@ export default function WelcomeSlides() {
             </div>
           </div>
 
-          {/* Case à cocher */}
           <label className="flex items-center gap-2.5 rounded-control bg-sable px-3.5 py-2.5 border border-line cursor-pointer select-none">
             <input
               type="checkbox"
@@ -345,12 +334,11 @@ export default function WelcomeSlides() {
             </span>
           </label>
 
-          {/* Boutons d'action */}
           <div className="flex flex-wrap items-center justify-between gap-2 pt-0.5">
             <button
               type="button"
               onClick={handleDismiss}
-              className="min-h-11 px-3.5 py-2 rounded-control bg-sable hover:bg-line/50 border border-line text-xs sm:text-small font-display font-bold text-ink-soft hover:text-ink transition cursor-pointer"
+              className={`min-h-11 px-3.5 py-2 rounded-control bg-sable hover:bg-line/50 border border-line text-xs sm:text-small font-display font-bold text-ink-soft hover:text-ink transition cursor-pointer ${focusClass}`}
             >
               Ignorer la présentation
             </button>
@@ -360,7 +348,7 @@ export default function WelcomeSlides() {
                 <button
                   type="button"
                   onClick={() => setStep((prev) => Math.max(0, prev - 1))}
-                  className="min-h-11 inline-flex items-center gap-1 px-3.5 py-2 rounded-control bg-surface hover:bg-sable border border-line text-xs sm:text-small font-display font-bold text-ink transition cursor-pointer"
+                  className={`min-h-11 inline-flex items-center gap-1 px-3.5 py-2 rounded-control bg-surface hover:bg-sable border border-line text-xs sm:text-small font-display font-bold text-ink transition cursor-pointer ${focusClass}`}
                 >
                   <ChevronLeft className="h-4 w-4" aria-hidden />
                   <span>Précédent</span>
@@ -373,7 +361,7 @@ export default function WelcomeSlides() {
                   onClick={() =>
                     setStep((prev) => Math.min(SLIDES.length - 1, prev + 1))
                   }
-                  className="min-h-11 inline-flex items-center gap-1.5 px-4 py-2 rounded-control bg-primary hover:brightness-110 text-white text-xs sm:text-small font-display font-bold shadow-card transition cursor-pointer"
+                  className={`min-h-11 inline-flex items-center gap-1.5 px-4 py-2 rounded-control bg-primary hover:brightness-110 text-white text-xs sm:text-small font-display font-bold shadow-card transition cursor-pointer ${focusClass}`}
                 >
                   <span>Suivant</span>
                   <ChevronRight className="h-4 w-4" aria-hidden />
@@ -382,7 +370,7 @@ export default function WelcomeSlides() {
                 <button
                   type="button"
                   onClick={handleDismiss}
-                  className="min-h-11 inline-flex items-center gap-1.5 px-4 py-2 rounded-control bg-primary hover:brightness-110 text-white text-xs sm:text-small font-display font-bold shadow-card transition cursor-pointer"
+                  className={`min-h-11 inline-flex items-center gap-1.5 px-4 py-2 rounded-control bg-primary hover:brightness-110 text-white text-xs sm:text-small font-display font-bold shadow-card transition cursor-pointer ${focusClass}`}
                 >
                   <span>Découvrir Tout près !</span>
                 </button>
