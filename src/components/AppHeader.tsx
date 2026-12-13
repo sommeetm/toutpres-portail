@@ -5,9 +5,6 @@ import {
   ArrowLeft,
   Bike,
   Calendar,
-  CloudSun,
-  Compass,
-  Home,
   MapPin,
   Search,
   Sparkles,
@@ -25,56 +22,7 @@ interface AppHeaderProps {
 const focusClass =
   "focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-amber";
 
-const UNIVERSE_PILLS: {
-  key: ActiveNavKey;
-  label: string;
-  href: string;
-  icon: "home" | "calendar" | "cloud" | "compass" | "map";
-}[] = [
-  { key: "accueil", label: "Accueil", href: "https://toutpres.org/", icon: "home" },
-  {
-    key: "agenda",
-    label: "Agenda",
-    href: "https://sortirdanslasomme.toutpres.org/",
-    icon: "calendar",
-  },
-  {
-    key: "meteo",
-    label: "Météo",
-    href: "https://toutpres.org/meteo",
-    icon: "cloud",
-  },
-  {
-    key: "balades",
-    label: "Balades",
-    href: "https://balades.toutpres.org/",
-    icon: "compass",
-  },
-  {
-    key: "services",
-    label: "Services",
-    href: "https://toutpres.org/services",
-    icon: "map",
-  },
-];
-
-function PillIcon({ name }: { name: "home" | "calendar" | "cloud" | "compass" | "map" }) {
-  switch (name) {
-    case "home":
-      return <Home className="w-3.5 h-3.5 shrink-0" aria-hidden />;
-    case "calendar":
-      return <Calendar className="w-3.5 h-3.5 shrink-0" aria-hidden />;
-    case "cloud":
-      return <CloudSun className="w-3.5 h-3.5 shrink-0" aria-hidden />;
-    case "compass":
-      return <Compass className="w-3.5 h-3.5 shrink-0" aria-hidden />;
-    case "map":
-      return <MapPin className="w-3.5 h-3.5 shrink-0" aria-hidden />;
-  }
-}
-
 export default function AppHeader({
-  active = "accueil",
   showBackToPortal = false,
   portalHref = "https://toutpres.org/",
 }: AppHeaderProps) {
@@ -108,8 +56,7 @@ export default function AppHeader({
   return (
     <>
       <header className="bg-gradient-to-br from-primary via-somme-lagoon to-meteo text-white shadow-sm">
-        <div className="max-w-6xl mx-auto px-4 pt-3.5 pb-3 sm:py-4 space-y-3">
-          {/* Ligne haute : identité, territoire et loupe de recherche globale */}
+        <div className="max-w-6xl mx-auto px-4 py-3.5 sm:py-4 space-y-2.5">
           <div className="flex items-center justify-between gap-2.5">
             <div className="flex items-center gap-3 min-w-0">
               <a
@@ -143,45 +90,17 @@ export default function AppHeader({
               </div>
             </div>
 
-            <div className="flex items-center gap-2 shrink-0">
-              <button
-                type="button"
-                onClick={() => setSearchOpen(true)}
-                aria-label="Rechercher un lieu, une balade ou un événement"
-                title="Recherche rapide"
-                className={`min-h-11 min-w-11 inline-flex items-center justify-center rounded-control bg-white/15 hover:bg-white/25 border border-white/25 text-white transition cursor-pointer ${focusClass}`}
-              >
-                <Search className="w-4 h-4" aria-hidden />
-              </button>
-            </div>
+            <button
+              type="button"
+              onClick={() => setSearchOpen(true)}
+              aria-label="Rechercher un lieu, une balade ou un événement"
+              title="Recherche rapide"
+              className={`min-h-11 min-w-11 shrink-0 inline-flex items-center justify-center rounded-control bg-white/15 hover:bg-white/25 border border-white/25 text-white transition cursor-pointer ${focusClass}`}
+            >
+              <Search className="w-4 h-4" aria-hidden />
+            </button>
           </div>
 
-          {/* Barre de pilules d'univers */}
-          <nav
-            aria-label="Univers du portail"
-            className="flex items-center gap-1.5 overflow-x-auto pb-0.5 no-scrollbar"
-          >
-            {UNIVERSE_PILLS.map((pill) => {
-              const isCurrent = active === pill.key;
-              return (
-                <a
-                  key={pill.key}
-                  href={pill.href}
-                  aria-current={isCurrent ? "page" : undefined}
-                  className={`min-h-9 inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-display font-bold whitespace-nowrap transition ${focusClass} ${
-                    isCurrent
-                      ? "bg-surface text-primary shadow-xs"
-                      : "bg-white/12 text-white hover:bg-white/20 border border-white/15"
-                  }`}
-                >
-                  <PillIcon name={pill.icon} />
-                  <span>{pill.label}</span>
-                </a>
-              );
-            })}
-          </nav>
-
-          {/* Sous-bandeau optionnel pour les pages secondaires */}
           {showBackToPortal && (
             <div className="pt-0.5 flex items-center justify-between gap-2 flex-wrap">
               <a
@@ -197,7 +116,6 @@ export default function AppHeader({
         <div className="h-1 w-full bg-gradient-to-r from-amber via-amber-tint to-somme-lagoon" />
       </header>
 
-      {/* Modale de recherche rapide déclenchée par la loupe */}
       {searchOpen && (
         <div
           role="dialog"
