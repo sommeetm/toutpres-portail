@@ -8,8 +8,6 @@ interface BeforeInstallPromptEvent extends Event {
   userChoice: Promise<{ outcome: "accepted" | "dismissed" }>;
 }
 
-const DISMISS_KEY = "toutpres_install_banner_dismissed";
-
 export function InstallTopBanner() {
   const [deferredPrompt, setDeferredPrompt] =
     useState<BeforeInstallPromptEvent | null>(null);
@@ -31,18 +29,14 @@ export function InstallTopBanner() {
       return;
     }
 
-    const wasDismissed =
-      window.sessionStorage.getItem(DISMISS_KEY) === "true";
+    setVisible(true);
+    requestAnimationFrame(() => {
+      requestAnimationFrame(() => setExpanded(true));
+    });
 
     const onBeforeInstall = (e: Event) => {
       e.preventDefault();
       setDeferredPrompt(e as BeforeInstallPromptEvent);
-      if (!wasDismissed) {
-        setVisible(true);
-        requestAnimationFrame(() => {
-          requestAnimationFrame(() => setExpanded(true));
-        });
-      }
     };
 
     const onAppInstalled = () => {
@@ -55,15 +49,6 @@ export function InstallTopBanner() {
     window.addEventListener("beforeinstallprompt", onBeforeInstall);
     window.addEventListener("appinstalled", onAppInstalled);
 
-    // Sur iOS/Safari (pas de beforeinstallprompt), on affiche le bandeau déroulant
-    const isIos = /iphone|ipad|ipod/i.test(window.navigator.userAgent);
-    if (isIos && !wasDismissed) {
-      setVisible(true);
-      requestAnimationFrame(() => {
-        requestAnimationFrame(() => setExpanded(true));
-      });
-    }
-
     return () => {
       window.removeEventListener("beforeinstallprompt", onBeforeInstall);
       window.removeEventListener("appinstalled", onAppInstalled);
@@ -73,9 +58,6 @@ export function InstallTopBanner() {
   function handleDismiss() {
     setExpanded(false);
     setShowGuide(false);
-    if (typeof window !== "undefined") {
-      window.sessionStorage.setItem(DISMISS_KEY, "true");
-    }
     setTimeout(() => setVisible(false), 320);
   }
 
