@@ -6,7 +6,6 @@ import {
   MapPin,
   Sparkles,
 } from "lucide-react";
-import WelcomeSlides from "@/components/WelcomeSlides";
 import { BRIQUES, type BriqueItem } from "@/data/briques";
 
 const UNIVERS_STYLES: Record<
@@ -98,8 +97,6 @@ export default function PortailHomePage() {
 
   return (
     <div className="bg-sable text-ink">
-      <WelcomeSlides />
-
       <div className="max-w-7xl lg:max-w-[1440px] mx-auto px-4 lg:px-8 pt-3.5 pb-4 lg:py-6 space-y-3.5 lg:space-y-6">
         <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4 lg:gap-6">
           {BRIQUES.map((brique) => {
