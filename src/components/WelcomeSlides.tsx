@@ -149,7 +149,26 @@ export default function WelcomeSlides() {
   const [dontShowAgain, setDontShowAgain] = useState(false);
   const touchStartRef = useRef<{ x: number; y: number } | null>(null);
 
+  function openSlidesForced() {
+    setStep(0);
+    setDontShowAgain(false);
+    setVisible(true);
+  }
+
   useEffect(() => {
+    let forceFromQuery = false;
+    try {
+      const params = new URLSearchParams(window.location.search);
+      forceFromQuery = params.get("intro") === "1";
+    } catch {
+      forceFromQuery = false;
+    }
+
+    if (forceFromQuery) {
+      openSlidesForced();
+      return;
+    }
+
     try {
       const hidden = window.localStorage.getItem(STORAGE_KEY);
       if (!hidden) {
@@ -162,9 +181,7 @@ export default function WelcomeSlides() {
 
   useEffect(() => {
     function handleOpenIntro() {
-      setStep(0);
-      setDontShowAgain(false);
-      setVisible(true);
+      openSlidesForced();
     }
 
     window.addEventListener(OPEN_INTRO_EVENT, handleOpenIntro);
@@ -172,12 +189,14 @@ export default function WelcomeSlides() {
   }, []);
 
   function handleDismiss() {
-    if (dontShowAgain) {
-      try {
+    try {
+      if (dontShowAgain) {
         window.localStorage.setItem(STORAGE_KEY, "1");
-      } catch {
-        // Ignorer si le stockage local est restreint
+      } else {
+        window.localStorage.removeItem(STORAGE_KEY);
       }
+    } catch {
+      // Ignorer si le stockage local est restreint
     }
     setVisible(false);
   }
