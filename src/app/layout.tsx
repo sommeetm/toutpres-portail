@@ -4,6 +4,7 @@ import "./globals.css";
 import AppHeader from "@/components/AppHeader";
 import BottomNav from "@/components/BottomNav";
 import { InstallTopBanner } from "@/components/InstallTopBanner";
+import WelcomeSlides from "@/components/WelcomeSlides";
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://toutpres.org"),
@@ -58,6 +59,8 @@ export default function RootLayout({ children }: { children: ReactNode }) {
         <InstallTopBanner />
 
         <AppHeader active="accueil" />
+
+        <WelcomeSlides />
 
         <main>{children}</main>
 
