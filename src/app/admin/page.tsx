@@ -66,6 +66,19 @@ interface BriqueSnapshot {
   todayOrSoonEventsCount: number;
 }
 
+function parseCoord(val: unknown): number | null {
+  if (typeof val === "number") {
+    return Number.isFinite(val) ? val : null;
+  }
+  if (typeof val === "string") {
+    const trimmed = val.trim().replace(",", ".");
+    if (!trimmed) return null;
+    const num = Number(trimmed);
+    return Number.isFinite(num) ? num : null;
+  }
+  return null;
+}
+
 function getLocalIso(d: Date): string {
   const y = d.getFullYear();
   const m = String(d.getMonth() + 1).padStart(2, "0");
@@ -136,6 +149,8 @@ export default function AdminPage() {
   const [newCommune, setNewCommune] = useState("");
   const [newVenueName, setNewVenueName] = useState("");
   const [newAddress, setNewAddress] = useState("");
+  const [newLatitude, setNewLatitude] = useState("");
+  const [newLongitude, setNewLongitude] = useState("");
   const [newStartDate, setNewStartDate] = useState("");
   const [newEndDate, setNewEndDate] = useState("");
   const [newStartTime, setNewStartTime] = useState("");
@@ -447,6 +462,9 @@ export default function AdminPage() {
     if (!editingEvent) return;
     setSavingEdit(true);
 
+    const lat = parseCoord(editingEvent.latitude);
+    const lon = parseCoord(editingEvent.longitude);
+
     const { error } = await supabase
       .from("events")
       .update({
@@ -454,6 +472,9 @@ export default function AdminPage() {
         commune_name: editingEvent.commune_name.trim(),
         venue_name: editingEvent.venue_name?.trim() || null,
         address: editingEvent.address?.trim() || null,
+        latitude: lat,
+        longitude: lon,
+        is_exact_location: Boolean(editingEvent.is_exact_location),
         start_date: editingEvent.start_date,
         end_date: editingEvent.end_date || editingEvent.start_date,
         start_time: editingEvent.start_time || null,
@@ -528,6 +549,13 @@ export default function AdminPage() {
       .limit(1)
       .single();
 
+    const manualLat = parseCoord(newLatitude);
+    const manualLon = parseCoord(newLongitude);
+    const hasManualCoords = manualLat !== null && manualLon !== null;
+
+    const finalLat = hasManualCoords ? manualLat : communeMatch?.latitude ?? null;
+    const finalLon = hasManualCoords ? manualLon : communeMatch?.longitude ?? null;
+
     const slug = `${newTitle
       .toLowerCase()
       .normalize("NFD")
@@ -550,9 +578,9 @@ export default function AdminPage() {
         commune_name: communeMatch?.name || newCommune.trim(),
         venue_name: newVenueName.trim() || null,
         address: newAddress.trim() || null,
-        latitude: communeMatch?.latitude || null,
-        longitude: communeMatch?.longitude || null,
-        is_exact_location: false,
+        latitude: finalLat,
+        longitude: finalLon,
+        is_exact_location: hasManualCoords,
         is_free:
           newIsFree === "true" ? true : newIsFree === "false" ? false : null,
         price_info: newPriceInfo.trim() || null,
@@ -573,6 +601,8 @@ export default function AdminPage() {
       setNewCommune("");
       setNewVenueName("");
       setNewAddress("");
+      setNewLatitude("");
+      setNewLongitude("");
       setNewStartDate("");
       setNewEndDate("");
       setNewStartTime("");
@@ -1228,7 +1258,7 @@ export default function AdminPage() {
                     className="w-full px-3.5 py-2 rounded-xl border border-slate-300 bg-white"
                   />
                 </div>
-                <div>
+                <div className="sm:col-span-2">
                   <label className="text-xs font-semibold text-slate-600 block mb-1">
                     Adresse complète
                   </label>
@@ -1243,6 +1273,58 @@ export default function AdminPage() {
                     }
                     className="w-full px-3.5 py-2 rounded-xl border border-slate-300 bg-white"
                   />
+                </div>
+                <div>
+                  <label className="text-xs font-semibold text-slate-600 block mb-1">
+                    Latitude GPS (ex. : 49.9412)
+                  </label>
+                  <input
+                    type="text"
+                    inputMode="decimal"
+                    value={editingEvent.latitude ?? ""}
+                    onChange={(e) =>
+                      setEditingEvent({
+                        ...editingEvent,
+                        latitude: e.target.value,
+                      })
+                    }
+                    placeholder="Ex. : 49.9412"
+                    className="w-full px-3.5 py-2 rounded-xl border border-slate-300 bg-white font-mono text-xs"
+                  />
+                </div>
+                <div>
+                  <label className="text-xs font-semibold text-slate-600 block mb-1">
+                    Longitude GPS (ex. : 2.4876)
+                  </label>
+                  <input
+                    type="text"
+                    inputMode="decimal"
+                    value={editingEvent.longitude ?? ""}
+                    onChange={(e) =>
+                      setEditingEvent({
+                        ...editingEvent,
+                        longitude: e.target.value,
+                      })
+                    }
+                    placeholder="Ex. : 2.4876"
+                    className="w-full px-3.5 py-2 rounded-xl border border-slate-300 bg-white font-mono text-xs"
+                  />
+                </div>
+                <div className="sm:col-span-2">
+                  <label className="inline-flex items-center gap-2 text-xs font-semibold text-slate-700 cursor-pointer">
+                    <input
+                      type="checkbox"
+                      checked={Boolean(editingEvent.is_exact_location)}
+                      onChange={(e) =>
+                        setEditingEvent({
+                          ...editingEvent,
+                          is_exact_location: e.target.checked,
+                        })
+                      }
+                      className="h-4 w-4 rounded border-slate-300"
+                    />
+                    <span>Coordonnées GPS vérifiées sur le lieu précis</span>
+                  </label>
                 </div>
                 <div>
                   <label className="text-xs font-semibold text-slate-600 block mb-1">
@@ -1501,6 +1583,22 @@ export default function AdminPage() {
                   value={newAddress}
                   onChange={(e) => setNewAddress(e.target.value)}
                   className="sm:col-span-2 px-3.5 py-2 rounded-xl border border-slate-300"
+                />
+                <input
+                  type="text"
+                  inputMode="decimal"
+                  placeholder="Latitude GPS (optionnel, défaut : commune)"
+                  value={newLatitude}
+                  onChange={(e) => setNewLatitude(e.target.value)}
+                  className="px-3.5 py-2 rounded-xl border border-slate-300 font-mono text-xs"
+                />
+                <input
+                  type="text"
+                  inputMode="decimal"
+                  placeholder="Longitude GPS (optionnel, défaut : commune)"
+                  value={newLongitude}
+                  onChange={(e) => setNewLongitude(e.target.value)}
+                  className="px-3.5 py-2 rounded-xl border border-slate-300 font-mono text-xs"
                 />
                 <div>
                   <label className="text-xs text-slate-500 block mb-1">
