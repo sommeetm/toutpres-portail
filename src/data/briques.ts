@@ -25,7 +25,7 @@ export const BRIQUES: BriqueItem[] = [
     subtitle: "Agenda & idées de sorties",
     description:
       "Marchés, réderies, concerts, expositions, patrimoine et balades nature d'Amiens à la Baie de Somme. Données vérifiées et mises à jour automatiquement.",
-    href: "https://sortirdanslasomme.toutpres.org/",
+    href: "https://sortir.toutpres.org/somme/",
     status: "active",
     badge: "Disponible",
     iconName: "calendar",
@@ -33,15 +33,15 @@ export const BRIQUES: BriqueItem[] = [
     tiles: [
       {
         label: "Autour de moi",
-        href: "https://sortirdanslasomme.toutpres.org/autour-de-moi/",
+        href: "https://sortir.toutpres.org/somme/autour-de-moi/",
       },
       {
         label: "Plan B météo",
-        href: "https://sortirdanslasomme.toutpres.org/plan-b-meteo/",
+        href: "https://sortir.toutpres.org/somme/plan-b-meteo/",
       },
       {
         label: "Sortie surprise",
-        href: "https://sortirdanslasomme.toutpres.org/sortie-surprise/",
+        href: "https://sortir.toutpres.org/somme/sortie-surprise/",
       },
     ],
   },
