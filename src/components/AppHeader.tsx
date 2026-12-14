@@ -68,6 +68,7 @@ const QUICK_NOTIFS = [
 ];
 
 export default function AppHeader({
+  active,
   showBackToPortal = false,
   portalHref = "https://toutpres.org/",
 }: AppHeaderProps) {
@@ -168,10 +169,12 @@ export default function AppHeader({
                   >
                     Tout près !
                   </a>
-                  <span className="inline-flex items-center gap-1 rounded-full bg-white/15 border border-white/25 px-2.5 py-0.5 text-[11px] font-display font-bold text-white">
-                    <MapPin className="w-3 h-3 text-amber-tint shrink-0" aria-hidden />
-                    <span>Somme (80)</span>
-                  </span>
+                  {active !== "accueil" && (
+                    <span className="inline-flex items-center gap-1 rounded-full bg-white/15 border border-white/25 px-2.5 py-0.5 text-[11px] font-display font-bold text-white">
+                      <MapPin className="w-3 h-3 text-amber-tint shrink-0" aria-hidden />
+                      <span>Somme (80)</span>
+                    </span>
+                  )}
                 </div>
                 <p className="text-xs text-white/85 truncate mt-0.5">
                   Sorties, balades, patrimoine, services &amp; météo
