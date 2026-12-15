@@ -21,7 +21,7 @@ export interface BriqueItem {
 export const BRIQUES: BriqueItem[] = [
   {
     id: "sortir-somme",
-    title: "Sortir dans la Somme",
+    title: "Agenda des événements",
     subtitle: "Agenda & idées de sorties",
     description:
       "Marchés, réderies, concerts, expositions, patrimoine et balades nature d'Amiens à la Baie de Somme. Données vérifiées et mises à jour automatiquement.",
